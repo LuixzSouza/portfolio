@@ -14,15 +14,39 @@ import { ArrowButton } from "@/components/ds/ArrowButton";
 import { useLanguage } from "@/components/ds/LanguageProvider";
 import { useLocalizedHref } from "@/lib/useLocale";
 import { pickText, pickList } from "@/lib/i18n";
-import { getCaseStudy } from "@/data/projects";
+import type { Projeto } from "@/data/projects";
 import { CaseNarrative } from "./CaseNarrative";
 import { CaseGallery } from "./CaseGallery";
 import { caseCopy } from "./copy";
+import { listProjects } from "@/lib/api";
+import { useCmsList } from "@/hooks/useCmsList";
+import { enrichFromLocal } from "@/lib/mergeProjects";
+import { slugify } from "@/lib/slug";
 
-export function CaseStudy({ slug }: { slug: string }) {
+/** Próximo case: só o necessário p/ o link (resolvido no servidor). */
+export interface NextCase {
+  id: string;
+  nome: string;
+  imagem?: string;
+}
+
+/**
+ * `project`/`next` vêm do servidor (page.tsx) — o cliente não importa o
+ * arquivo inteiro de projetos só para exibir um. Quando a API responde, o que
+ * foi editado no painel (texto do case, links, imagem…) é sobreposto a ele.
+ */
+export function CaseStudy({ project: initial, next }: { project?: Projeto; next?: NextCase }) {
   const { lang } = useLanguage();
   const loc = useLocalizedHref();
-  const project = getCaseStudy(slug);
+  const [project] = useCmsList(
+    listProjects,
+    (data, init) => {
+      const base = init[0];
+      const match = base && data.find((p) => p.slug === slugify(base.nome) || p.nome === base.nome);
+      return match ? [enrichFromLocal<Projeto>(match as never, [base])] : init;
+    },
+    initial ? [initial] : [],
+  );
 
   if (!project) {
     return (
@@ -175,6 +199,36 @@ export function CaseStudy({ slug }: { slug: string }) {
             <ArrowUpRight className="hidden h-6 w-6 text-muted sm:block" aria-hidden />
           </div>
         </Reveal>
+
+        {/* Próximo case */}
+        {next && next.id !== project.id && (
+          <Link
+            href={loc(`/work/case/${next.id}`)}
+            className="group mt-20 flex flex-col gap-8 border-t border-foreground/15 pt-10 md:mt-28 md:flex-row md:items-end md:justify-between"
+          >
+            <div className="flex flex-col gap-4">
+              <span className="text-eyebrow uppercase tracking-widest text-muted">{pickText(c.nextCase, lang)}</span>
+              <Heading
+                as="p"
+                size="display-md"
+                className="max-w-[18ch] transition-transform duration-700 ease-out group-hover:translate-x-2"
+              >
+                {next.nome}
+              </Heading>
+            </div>
+            {next.imagem && (
+              <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden rounded-2xl border border-foreground/10 md:w-80">
+                <Image
+                  src={next.imagem}
+                  alt=""
+                  fill
+                  sizes="(min-width: 768px) 320px, 100vw"
+                  className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+                />
+              </div>
+            )}
+          </Link>
+        )}
       </Container>
     </Section>
   );

@@ -14,6 +14,8 @@ export interface Certificate {
   description: LocalizedText;
   /** Tópicos/competências abordados. */
   skills: string[];
+  /** Link público de verificação (Credly, plataforma do curso…). Mostra "Verificar credencial". */
+  credentialUrl?: string;
 }
 
 export const certificates: Certificate[] = [

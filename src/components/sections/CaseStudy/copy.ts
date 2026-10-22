@@ -18,4 +18,5 @@ export const caseCopy = {
   backToWork: { pt: "Ver todos os projetos", en: "See all projects" } as LocalizedText,
   ctaLead: { pt: "Gostou do que viu?", en: "Like what you see?" } as LocalizedText,
   ctaButton: { pt: "Vamos conversar", en: "Let's talk" } as LocalizedText,
+  nextCase: { pt: "Próximo case", en: "Next case" } as LocalizedText,
 };

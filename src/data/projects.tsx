@@ -378,6 +378,30 @@ const rawProjects = [
                 "Most performance gains come from shipping less: CSS, JS and image bytes."
             ]
         },
+        objetivos: {
+            pt: [
+                "Sair do Webflow sem que o visitante perceba diferença: mesmo layout, conteúdo, imagens e animações.",
+                "Ganhar controle total do código e levar a performance mobile a nível de excelência.",
+                "Tornar o resultado verificável, não só 'parecido'."
+            ],
+            en: [
+                "Leave Webflow without visitors noticing: same layout, content, images and animations.",
+                "Gain full control over the code and bring mobile performance to an excellent level.",
+                "Make the result verifiable, not just 'similar'."
+            ]
+        },
+        desafios: {
+            pt: [
+                "Manter as 15 páginas visualmente idênticas ao original publicado, inclusive as animações.",
+                "Sair de um PageSpeed mobile de 35 com erros de console herdados da plataforma.",
+                "Provar a fidelidade: comparação visual automatizada em 1440 e 375 px, além de links quebrados e rolagem horizontal."
+            ],
+            en: [
+                "Keep all 15 pages visually identical to the published original, animations included.",
+                "Start from a mobile PageSpeed of 35 with console errors inherited from the platform.",
+                "Prove fidelity: automated visual diffs at 1440 and 375 px, plus broken-link and horizontal-scroll checks."
+            ]
+        },
         tags: ["performance", "webflow", "migração", "next.js", "core web vitals"]
     },
     {
@@ -499,6 +523,40 @@ const rawProjects = [
             en: [
                 "An esthetician and massage therapist in Inconfidentes/MG needed to be found on Google and stop managing her schedule on paper. I built the public site (services, about, blog and WhatsApp contact) with local SEO, plus a login-protected admin dashboard.",
                 "The dashboard includes a FullCalendar schedule, client records, financial control with PDF reports, image uploads via Cloudinary and transactional e-mail with Resend. Data lives in PostgreSQL with Prisma, authentication with Auth.js."
+            ]
+        },
+        objetivos: {
+            pt: [
+                "Ser encontrada no Google por quem procura estética na região.",
+                "Trocar a agenda no caderno por um painel simples de usar no dia a dia.",
+                "Centralizar clientes e financeiro num só lugar, com relatórios."
+            ],
+            en: [
+                "Be found on Google by people looking for aesthetics services in the region.",
+                "Replace the paper schedule with a dashboard that's simple to use every day.",
+                "Centralize clients and finances in one place, with reports."
+            ]
+        },
+        desafios: {
+            pt: [
+                "Unir no mesmo produto um site público com SEO local e blog e um painel privado protegido por login.",
+                "Fazer uma agenda que substitua o caderno sem curva de aprendizado para quem não é da área de tecnologia.",
+                "Gerar relatórios financeiros em PDF e lidar com upload de imagens e e-mails transacionais."
+            ],
+            en: [
+                "Combine a public site with local SEO and a blog and a private, login-protected dashboard in one product.",
+                "Build a schedule that replaces paper with no learning curve for a non-technical user.",
+                "Generate financial PDF reports and handle image uploads and transactional e-mails."
+            ]
+        },
+        aprendizados: {
+            pt: [
+                "Para um negócio local, SEO local e contato rápido pelo WhatsApp pesam mais que efeitos visuais.",
+                "Painel para quem não é técnico precisa de poucas telas, bem óbvias."
+            ],
+            en: [
+                "For a local business, local SEO and quick WhatsApp contact matter more than visual effects.",
+                "A dashboard for non-technical users needs few, very obvious screens."
             ]
         },
         tags: ["clínica", "agenda", "painel", "prisma", "seo local"]
@@ -739,7 +797,7 @@ const rawProjects = [
             ko: "통합된 연락 시스템이 있는 언어 학교를 위한 완벽한 기관 웹사이트",
             id: "Situs institusional lengkap untuk sekolah bahasa dengan sistem kontak terintegrasi"
         },
-        data: { pt: "16 de Setembro 2024", en: "September 16, 2024" },
+        data: { pt: "2024", en: "2024" },
         galeria: [
             { src: "/mockup/formula-idiomas-home.webp", legenda: { pt: "Página inicial", en: "Home page" } },
             { src: "/mockup/formula-idiomas-home-1.webp", legenda: { pt: "Página inicial — seção 1", en: "Home page — section 1" } },
@@ -997,7 +1055,7 @@ const rawProjects = [
             ko: "고급 애니메이션과 전환 초점이 있는 건설 회사를 위한 현대적인 기관 웹사이트",
             id: "Situs web institusional modern untuk perusahaan konstruksi dengan animasi canggih dan fokus konversi"
         },
-        data: { pt: "20 de Janeiro 2025", en: "January 20, 2025" },
+        data: { pt: "2025", en: "2025" },
         // EXEMPLO de conteúdo rico — troque os textos e os prints pelos reais.
         resumo: {
             pt: "Site institucional para uma construtora, focado em apresentar serviços e gerar contato.",
@@ -1121,7 +1179,7 @@ const rawProjects = [
             ko: "동적 메뉴 및 웹 개발 모범 사례를 포함한 다양한 와이어프레임 간 탐색을 위한 대화형 페이지입니다.",
             id: "Halaman interaktif untuk menavigasi antara wireframe berbeda dengan menu dinamis dan praktik terbaik pengembangan web."
         },
-        data: { pt: "12 de janeiro 2024", en: "January 12, 2024" },
+        data: { pt: "2024", en: "2024" },
         galeria: [
             { src: "/mockup/wireframes-home.webp", legenda: { pt: "Página inicial", en: "Home page" } },
             { src: "/mockup/wireframes-home-1.webp", legenda: { pt: "Página inicial — seção 1", en: "Home page — section 1" } },
@@ -1300,7 +1358,7 @@ const rawProjects = [
             pt: "Ferramenta para busca de CEPs no Brasil com informações detalhadas sobre endereços",
             en: "Tool to look up Brazilian postal codes with detailed address information",
         },
-        data: { pt: "20 de Maio 2024", en: "May 20, 2024" },
+        data: { pt: "2024", en: "2024" },
         galeria: [
             { src: "/mockup/api-cep-home.webp", legenda: { pt: "Página inicial", en: "Home page" } }
         ],
@@ -1319,7 +1377,7 @@ const rawProjects = [
             pt: "Este site foi desenvolvido para oferecer um guia completo de Pokémons, ideal para fãs que querem explorar e caçar Pokémons pelo mundo, integrando dados de uma API para exibir informações detalhadas sobre cada Pokémon.",
             en: "This site was built to offer a complete Pokémon guide, ideal for fans who want to explore and hunt Pokémon around the world, integrating data from an API to display detailed information about each Pokémon.",
         },
-        data: { pt: "20 de Maio 2024", en: "May 20, 2024" },
+        data: { pt: "2024", en: "2024" },
         galeria: [
             { src: "/mockup/api-pokemon-home.webp", legenda: { pt: "Página inicial", en: "Home page" } },
             { src: "/mockup/api-pokemon-home-1.webp", legenda: { pt: "Página inicial — seção 1", en: "Home page — section 1" } },
@@ -1339,7 +1397,7 @@ const rawProjects = [
             pt: "Este projeto foi desenvolvido com o objetivo de criar um site funcional e atraente para um salão de barbearia, oferecendo serviços de corte de cabelo e barba. Além de ser um projeto acadêmico integrador, que uniu estudantes do 4º e 2º período da faculdade, foi também uma oportunidade de praticar e aprimorar habilidades individuais em design e codificação, após a necessidade de reconstruir o projeto sem dados pessoais de terceiros, OBS: essas imagem foram criada com Inteligência Artificial.",
             en: "This project aimed to create a functional and appealing website for a barbershop, offering haircut and beard services. Besides being an integrative academic project that brought together 4th- and 2nd-semester college students, it was also a chance to practice and improve individual design and coding skills, after the need to rebuild it without third parties' personal data. NOTE: these images were created with Artificial Intelligence.",
         },
-        data: { pt: "14 de Outubro 2024", en: "October 14, 2024" },
+        data: { pt: "2024", en: "2024" },
         galeria: [
             { src: "/mockup/barberweb-home.webp", legenda: { pt: "Página inicial", en: "Home page" } },
             { src: "/mockup/barberweb-home-1.webp", legenda: { pt: "Página inicial — seção 1", en: "Home page — section 1" } },
@@ -1359,7 +1417,7 @@ const rawProjects = [
             pt: "Este site foi desenvolvido para exibir uma série de jogos populares da Blizzard.",
             en: "This site was built to showcase a series of popular Blizzard games.",
         },
-        data: { pt: "20 de Maio 2024", en: "May 20, 2024" },
+        data: { pt: "2024", en: "2024" },
         galeria: [
             { src: "/mockup/blizzard-home.webp", legenda: { pt: "Página inicial", en: "Home page" } },
             { src: "/mockup/blizzard-home-1.webp", legenda: { pt: "Página inicial — seção 1", en: "Home page — section 1" } },
@@ -1379,7 +1437,7 @@ const rawProjects = [
             pt: "Calculadora Front-End Desenvolvida para apresentação de trabalho",
             en: "A front-end calculator built for a class presentation.",
         },
-        data: { pt: "12 de janeiro 2024", en: "January 12, 2024" },
+        data: { pt: "2024", en: "2024" },
         galeria: [
             { src: "/mockup/calculadora-home.webp", legenda: { pt: "Página inicial", en: "Home page" } }
         ],
@@ -1397,7 +1455,7 @@ const rawProjects = [
             pt: "CloudBoost é uma ferramenta de e-mail marketing projetada para ajudar empresas a aumentar suas vendas e fortalecer o relacionamento com clientes, focando em uma interface intuitiva e responsiva.",
             en: "CloudBoost is an email marketing tool designed to help companies boost sales and strengthen customer relationships, focusing on an intuitive and responsive interface.",
         },
-        data: { pt: "20 de Maio 2024", en: "May 20, 2024" },
+        data: { pt: "2024", en: "2024" },
         galeria: [
             { src: "/mockup/cloudboost-home.webp", legenda: { pt: "Página inicial", en: "Home page" } },
             { src: "/mockup/cloudboost-home-1.webp", legenda: { pt: "Página inicial — seção 1", en: "Home page — section 1" } },
@@ -1417,7 +1475,7 @@ const rawProjects = [
             pt: "Este site foi criado para demonstrar meus conhecimentos essenciais de desenvolvimento Front-End básico.",
             en: "This site was created to showcase my essential basic front-end development skills.",
         },
-        data: { pt: "01 de janeiro 2024", en: "January 1, 2024" },
+        data: { pt: "2024", en: "2024" },
         galeria: [
             { src: "/mockup/primeiro-site-home.webp", legenda: { pt: "Página inicial", en: "Home page" } },
             { src: "/mockup/primeiro-site-home-1.webp", legenda: { pt: "Página inicial — seção 1", en: "Home page — section 1" } },
@@ -1437,7 +1495,7 @@ const rawProjects = [
             pt: "Desenvolvi este site com intuito de aumentar o que foi criado no meu primeiro.",
             en: "I built this site to expand on what I created in my first one.",
         },
-        data: { pt: "01 de janeiro 2024", en: "January 1, 2024" },
+        data: { pt: "2024", en: "2024" },
         galeria: [
             { src: "/mockup/primeiro-site-reform-home.webp", legenda: { pt: "Página inicial", en: "Home page" } },
             { src: "/mockup/primeiro-site-reform-home-1.webp", legenda: { pt: "Página inicial — seção 1", en: "Home page — section 1" } },
@@ -1457,7 +1515,7 @@ const rawProjects = [
             pt: "Desenvolvi um site promocional para o lançamento do jogo God of War Ragnarök.",
             en: "I built a promotional site for the launch of the game God of War Ragnarök.",
         },
-        data: { pt: "20 de Maio 2024", en: "May 20, 2024" },
+        data: { pt: "2024", en: "2024" },
         galeria: [
             { src: "/mockup/god-of-war-ragnarok-home.webp", legenda: { pt: "Página inicial", en: "Home page" } },
             { src: "/mockup/god-of-war-ragnarok-home-1.webp", legenda: { pt: "Página inicial — seção 1", en: "Home page — section 1" } },
@@ -1477,7 +1535,7 @@ const rawProjects = [
             pt: "KingHost é uma ferramenta de e-mail marketing projetada para ajudar empresas a aumentar vendas e fortalecer o relacionamento com clientes, focando em uma interface intuitiva e responsiva.",
             en: "KingHost is an email marketing tool designed to help companies increase sales and strengthen customer relationships, focusing on an intuitive and responsive interface.",
         },
-        data: { pt: "12 de janeiro 2024", en: "January 12, 2024" },
+        data: { pt: "2024", en: "2024" },
         galeria: [
             { src: "/mockup/kinghost-home.webp", legenda: { pt: "Página inicial", en: "Home page" } },
             { src: "/mockup/kinghost-home-1.webp", legenda: { pt: "Página inicial — seção 1", en: "Home page — section 1" } },
@@ -1497,7 +1555,7 @@ const rawProjects = [
             pt: "Desenvolvi este redesign de página inicial para um banco digital.",
             en: "I built this homepage redesign for a digital bank.",
         },
-        data: { pt: "20 de Maio 2024", en: "May 20, 2024" },
+        data: { pt: "2024", en: "2024" },
         galeria: [
             { src: "/mockup/banco-neon-home.webp", legenda: { pt: "Página inicial", en: "Home page" } },
             { src: "/mockup/banco-neon-home-1.webp", legenda: { pt: "Página inicial — seção 1", en: "Home page — section 1" } },
@@ -1517,7 +1575,7 @@ const rawProjects = [
             pt: "Sistema de Informação é uma plataforma web desenvolvida para facilitar a gestão de informações, oferecendo uma solução intuitiva. Apresentando a Turma",
             en: "Information System is a web platform built to streamline information management, offering an intuitive solution. Introducing the class.",
         },
-        data: { pt: "12 de janeiro 2024", en: "January 12, 2024" }
+        data: { pt: "2024", en: "2024" }
     },
     {
         nome: "UiBoost",
@@ -1532,7 +1590,7 @@ const rawProjects = [
             pt: "Este projeto foi desenvolvido como parte de um desafio de design Desenvolvimento web, ele destaca inovações em interfaces de usuário.",
             en: "This project was built as part of a web design and development challenge; it highlights innovations in user interfaces.",
         },
-        data: { pt: "22 de janeiro 2024", en: "January 22, 2024" },
+        data: { pt: "2024", en: "2024" },
         galeria: [
             { src: "/mockup/uiboost-home.webp", legenda: { pt: "Página inicial", en: "Home page" } },
             { src: "/mockup/uiboost-home-2.webp", legenda: { pt: "Página inicial — seção 2", en: "Home page — section 2" } }
@@ -1551,7 +1609,7 @@ const rawProjects = [
             pt: "Este projeto foi desenvolvido como parte de um exercício pessoal em React para aprimorar minhas habilidades de codificação e entender melhor os padrões de desenvolvimento web em React. Ele apresenta uma interface do produto SuperGet.",
             en: "This project was built as a personal React exercise to sharpen my coding skills and better understand React web development patterns. It presents an interface for the SuperGet product.",
         },
-        data: { pt: "14 de Outubro 2024", en: "October 14, 2024" },
+        data: { pt: "2024", en: "2024" },
         galeria: [
             { src: "/mockup/superget-home.webp", legenda: { pt: "Página inicial", en: "Home page" } }
         ],
@@ -1569,7 +1627,7 @@ const rawProjects = [
             pt: "Este projeto é uma interface moderna e funcional, inspirada em plataformas de redes e serviços financeiros, com foco na performance e experiência do usuário. Desenvolvido com Next.js, Tailwind CSS, e Swiper, ele oferece navegação fluida e design responsivo.",
             en: "This project is a modern, functional interface inspired by network and financial service platforms, focused on performance and user experience. Built with Next.js, Tailwind CSS and Swiper, it offers smooth navigation and a responsive design.",
         },
-        data: { pt: "12 de janeiro 2024", en: "January 12, 2024" },
+        data: { pt: "2024", en: "2024" },
         galeria: [
             { src: "/mockup/rede-home.webp", legenda: { pt: "Página inicial", en: "Home page" } },
             { src: "/mockup/rede-home-1.webp", legenda: { pt: "Página inicial — seção 1", en: "Home page — section 1" } },
@@ -1589,7 +1647,7 @@ const rawProjects = [
             pt: "Este projeto foi inspirado no site de uma instituição financeira, buscando recriar uma interface moderna e responsiva, com foco na experiência do usuário e na performance. Ele foi desenvolvido com Next.js e Tailwind CSS, aproveitando o melhor dessas tecnologias para entregar um design elegante e funcional",
             en: "This project was inspired by a financial institution's website, aiming to recreate a modern, responsive interface focused on user experience and performance. It was built with Next.js and Tailwind CSS, leveraging the best of these technologies to deliver an elegant, functional design.",
         },
-        data: { pt: "12 de janeiro 2024", en: "January 12, 2024" },
+        data: { pt: "2024", en: "2024" },
         galeria: [
             { src: "/mockup/itau-home.webp", legenda: { pt: "Página inicial", en: "Home page" } },
             { src: "/mockup/itau-home-1.webp", legenda: { pt: "Página inicial — seção 1", en: "Home page — section 1" } }
@@ -1608,7 +1666,7 @@ const rawProjects = [
             pt: "Este projeto, desenvolvido com Next.js e Tailwind CSS, foi criado com o objetivo de aprimorar minhas habilidades no desenvolvimento web. Ele simula uma página inicial de um curso completo em design de produto digital, focado no processo de Design Centrado no Usuário. A página inclui uma seção de pré-cadastro, destaca parcerias com grandes empresas e apresenta um layout moderno e responsivo",
             en: "This project, built with Next.js and Tailwind CSS, was created to improve my web development skills. It simulates a homepage for a complete digital product design course, focused on the User-Centered Design process. The page includes a pre-registration section, highlights partnerships with major companies, and features a modern, responsive layout.",
         },
-        data: { pt: "08 de Outubro 2024", en: "October 8, 2024" },
+        data: { pt: "2024", en: "2024" },
         galeria: [
             { src: "/mockup/more-talent-home.webp", legenda: { pt: "Página inicial", en: "Home page" } },
             { src: "/mockup/more-talent-home-1.webp", legenda: { pt: "Página inicial — seção 1", en: "Home page — section 1" } }
@@ -1627,7 +1685,7 @@ const rawProjects = [
             pt: "Este projeto foi desenvolvido para simular a interface de uma plataforma financeira moderna e inovadora. Ele combina design minimalista e responsividade para oferecer uma experiência de usuário intuitiva e envolvente.",
             en: "This project was built to simulate the interface of a modern, innovative financial platform. It combines minimalist design and responsiveness to deliver an intuitive, engaging user experience.",
         },
-        data: { pt: "12 de janeiro 2024", en: "January 12, 2024" },
+        data: { pt: "2024", en: "2024" },
         galeria: [
             { src: "/mockup/lanistar-home.webp", legenda: { pt: "Página inicial", en: "Home page" } },
             { src: "/mockup/lanistar-home-1.webp", legenda: { pt: "Página inicial — seção 1", en: "Home page — section 1" } },
@@ -1647,7 +1705,7 @@ const rawProjects = [
             pt: "Este projeto foi desenvolvido para apresentar uma plataforma focada em tecnologia, com design moderno e responsivo. O objetivo foi criar uma interface amigável que combina funcionalidade com uma navegação intuitiva e eficiente.",
             en: "This project was built to present a technology-focused platform with a modern, responsive design. The goal was to create a friendly interface that combines functionality with intuitive, efficient navigation.",
         },
-        data: { pt: "12 de janeiro 2024", en: "January 12, 2024" },
+        data: { pt: "2024", en: "2024" },
         galeria: [
             { src: "/mockup/tecsany-home.webp", legenda: { pt: "Página inicial", en: "Home page" } },
             { src: "/mockup/tecsany-home-1.webp", legenda: { pt: "Página inicial — seção 1", en: "Home page — section 1" } }
@@ -1666,7 +1724,7 @@ const rawProjects = [
             pt: "Este projeto foi desenvolvido para simular a interface de uma plataforma de reservas de voo, inspirada na identidade visual da Latam Airlines. A ideia foi criar uma aplicação moderna e intuitiva, com foco em usabilidade e design responsivo, proporcionando uma experiência agradável aos usuários.",
             en: "This project was built to simulate a flight booking platform interface, inspired by Latam Airlines' visual identity. The idea was to create a modern, intuitive application focused on usability and responsive design, providing a pleasant user experience.",
         },
-        data: { pt: "12 de janeiro 2024", en: "January 12, 2024" },
+        data: { pt: "2024", en: "2024" },
         galeria: [
             { src: "/mockup/latam-airlines-home.webp", legenda: { pt: "Página inicial", en: "Home page" } },
             { src: "/mockup/latam-airlines-home-1.webp", legenda: { pt: "Página inicial — seção 1", en: "Home page — section 1" } }
@@ -1685,7 +1743,7 @@ const rawProjects = [
             pt: "Este projeto foi desenvolvido para criar uma landing page dinâmica e envolvente, inspirada no universo do Spider Man. O foco foi na criação de uma experiência visual impactante e interativa, utilizando técnicas modernas de desenvolvimento web.",
             en: "This project was built to create a dynamic, engaging landing page inspired by the Spider-Man universe. The focus was on crafting a striking, interactive visual experience using modern web development techniques.",
         },
-        data: { pt: "12 de janeiro 2024", en: "January 12, 2024" },
+        data: { pt: "2024", en: "2024" },
         galeria: [
             { src: "/mockup/spider-man-2-home.webp", legenda: { pt: "Página inicial", en: "Home page" } },
             { src: "/mockup/spider-man-2-home-1.webp", legenda: { pt: "Página inicial — seção 1", en: "Home page — section 1" } },
@@ -1705,7 +1763,7 @@ const rawProjects = [
             pt: "Este projeto desenvolve uma aplicação Java com Maven, Hibernate e MySQL, estruturando a classe Veículo e implementando operações de CRUD (inserção, consulta, remoção e atualização). Ele permite armazenar e gerenciar dados de veículos de forma eficiente em um banco de dados relacional.",
             en: "This project builds a Java application with Maven, Hibernate and MySQL, structuring the Vehicle class and implementing CRUD operations (insert, query, delete and update). It allows storing and managing vehicle data efficiently in a relational database.",
         },
-        data: { pt: "12 de janeiro 2024", en: "January 12, 2024" },
+        data: { pt: "2024", en: "2024" },
         galeria: [
             { src: "/mockup/java-sql-github-1.webp", legenda: { pt: "README e estrutura do código", en: "README and code structure" } },
             { src: "/mockup/java-sql-github.webp", legenda: { pt: "Repositório no GitHub", en: "GitHub repository" } }
@@ -1724,7 +1782,7 @@ const rawProjects = [
             pt: "Este projeto contém um bot simples em Python que utiliza a biblioteca PyAutoGUI para automatizar tarefas no computador. Especificamente, este bot abre o Bloco de Notas (Notepad) no Windows, escreve uma mensagem predefinida e simula a digitação no programa. O bot é útil para demonstração de automação de interface gráfica e interação com aplicativos desktop.",
             en: "This project contains a simple Python bot that uses the PyAutoGUI library to automate tasks on the computer. Specifically, the bot opens Notepad on Windows, writes a predefined message and simulates typing in the program. It's useful for demonstrating GUI automation and interaction with desktop applications.",
         },
-        data: { pt: "12 de janeiro 2024", en: "January 12, 2024" },
+        data: { pt: "2024", en: "2024" },
         galeria: [
             { src: "/mockup/python-botnotepad-test-github-1.webp", legenda: { pt: "README e estrutura do código", en: "README and code structure" } },
             { src: "/mockup/python-botnotepad-test-github.webp", legenda: { pt: "Repositório no GitHub", en: "GitHub repository" } }
@@ -1743,7 +1801,7 @@ const rawProjects = [
             pt: "Varios exercicos para treinar o desenvolvimento em JavaScript e Node.js",
             en: "Several exercises to practice development in JavaScript and Node.js.",
         },
-        data: { pt: "12 de janeiro 2024", en: "January 12, 2024" },
+        data: { pt: "2024", en: "2024" },
         galeria: [
             { src: "/mockup/exercicios-javascript-github-1.webp", legenda: { pt: "README e estrutura do código", en: "README and code structure" } },
             { src: "/mockup/exercicios-javascript-github.webp", legenda: { pt: "Repositório no GitHub", en: "GitHub repository" } }
@@ -1762,7 +1820,7 @@ const rawProjects = [
             pt: "Este sistema foi desenvolvido para facilitar o processo de agendamento de doações para Organizações Não Governamentais (ONGs). O objetivo é permitir que os doadores registrem suas informações, cadastrem itens que irão doar (como roupas, alimentos, etc.), e agendem a data para a entrega ou retirada das doações. O sistema também valida as entradas de dados, como CPF e data, garantindo maior precisão nas informações fornecidas.",
             en: "This system was built to streamline the donation scheduling process for Non-Governmental Organizations (NGOs). The goal is to let donors register their information, list the items they'll donate (such as clothing, food, etc.), and schedule a date for delivery or pickup. The system also validates data entries, such as CPF and date, ensuring greater accuracy in the information provided.",
         },
-        data: { pt: "12 de janeiro 2024", en: "January 12, 2024" },
+        data: { pt: "2024", en: "2024" },
         galeria: [
             { src: "/mockup/java-ong-trabalho-facul-github-1.webp", legenda: { pt: "README e estrutura do código", en: "README and code structure" } },
             { src: "/mockup/java-ong-trabalho-facul-github.webp", legenda: { pt: "Repositório no GitHub", en: "GitHub repository" } }
@@ -1781,7 +1839,7 @@ const rawProjects = [
             pt: "Atividades feita para entregar ao professor",
             en: "Assignments made to submit to the professor.",
         },
-        data: { pt: "12 de janeiro 2024", en: "January 12, 2024" },
+        data: { pt: "2024", en: "2024" },
         galeria: [
             { src: "/mockup/java-poo-trabalho-facul-github.webp", legenda: { pt: "Repositório no GitHub", en: "GitHub repository" } }
         ],
@@ -1799,7 +1857,7 @@ const rawProjects = [
             pt: "Criei um repositório com módulos dedicados a diferentes tópicos de JavaScript, começando com uma introdução simples e avançando para manipulações complexas do DOM e armazenamento local. ",
             en: "I created a repository with modules dedicated to different JavaScript topics, starting with a simple introduction and advancing to complex DOM manipulation and local storage.",
         },
-        data: { pt: "24 de Maio 2024", en: "May 24, 2024" },
+        data: { pt: "2024", en: "2024" },
         galeria: [
             { src: "/mockup/modulo-javascript-github-1.webp", legenda: { pt: "README e estrutura do código", en: "README and code structure" } },
             { src: "/mockup/modulo-javascript-github.webp", legenda: { pt: "Repositório no GitHub", en: "GitHub repository" } }

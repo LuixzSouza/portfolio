@@ -13,7 +13,7 @@ export interface TechProjectRef {
  */
 export function projectsForTech(
   tech: StackTech,
-  all: Projeto[],
+  all: Pick<Projeto, "id" | "nome" | "tecnologias">[],
   limit = 6,
 ): TechProjectRef[] {
   const aliases = new Set(tech.match.map((m) => m.toLowerCase()));

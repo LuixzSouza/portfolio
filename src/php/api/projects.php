@@ -15,8 +15,43 @@ apply_cors();
 start_session();
 
 /** Linha do banco -> formato da API (tipos corretos: int/bool/array). */
+/** A coluna `extras` existe? (banco antigo sem a migração continua funcionando.) */
+function projects_has_extras(): bool
+{
+    static $has = null;
+    if ($has === null) {
+        $has = (bool)db()->query("SHOW COLUMNS FROM projects LIKE 'extras'")->fetch();
+    }
+    return $has;
+}
+
+/** Lista bilíngue {pt:[...], en:[...]} a partir de texto/array; linhas vazias descartadas. */
+function bilingual_list($v): array
+{
+    $clean = function ($x): array {
+        $lines = is_array($x) ? $x : preg_split('/\r?\n/', (string)$x);
+        return array_values(array_filter(array_map(fn($l) => trim((string)$l), $lines), fn($l) => $l !== ''));
+    };
+    $v = is_array($v) ? $v : [];
+    return ['pt' => $clean($v['pt'] ?? []), 'en' => $clean($v['en'] ?? [])];
+}
+
+/** Conteúdo do case (coluna `extras`). */
+function normalize_project_extras(array $b): string
+{
+    $resumo = is_array($b['resumo'] ?? null) ? $b['resumo'] : [];
+    $out = [
+        'resumo' => ['pt' => trim((string)($resumo['pt'] ?? '')), 'en' => trim((string)($resumo['en'] ?? ''))],
+    ];
+    foreach (['conteudo', 'objetivos', 'desafios', 'aprendizados'] as $k) {
+        $out[$k] = bilingual_list($b[$k] ?? []);
+    }
+    return json_encode($out, JSON_UNESCAPED_UNICODE);
+}
+
 function project_row_to_api(array $r): array
 {
+    $extras = array_key_exists('extras', $r) && $r['extras'] !== null ? (json_decode($r['extras'], true) ?: []) : [];
     return [
         'id' => (int)$r['id'],
         'slug' => $r['slug'],
@@ -30,6 +65,7 @@ function project_row_to_api(array $r): array
         'descricao_en' => $r['descricao_en'],
         'data_pt' => $r['data_pt'],
         'data_en' => $r['data_en'],
+        'extras' => (object)$extras,
         'ordem' => (int)$r['ordem'],
         'publicado' => (bool)(int)$r['publicado'],
     ];
@@ -60,6 +96,7 @@ function read_project_payload(): array
         'descricao_en' => str_or_null($desc['en'] ?? ''),
         'data_pt' => str_or_null($data['pt'] ?? ''),
         'data_en' => str_or_null($data['en'] ?? ''),
+        'extras' => normalize_project_extras($b),
         'publicado' => !empty($b['publicado']) ? 1 : 0,
     ];
 }
@@ -118,7 +155,11 @@ if ($action === 'create') {
         $slug, $p['nome'], $p['imagem'], $p['tecnologias'], $p['link_linkedin'], $p['link_github'],
         $p['link_ver_projeto'], $p['descricao_pt'], $p['descricao_en'], $p['data_pt'], $p['data_en'], $p['publicado'],
     ]);
-    send_json(201, ['project' => fetch_project_by_id((int)db()->lastInsertId())]);
+    $newId = (int)db()->lastInsertId();
+    if (projects_has_extras()) {
+        db()->prepare('UPDATE projects SET extras = ? WHERE id = ?')->execute([$p['extras'], $newId]);
+    }
+    send_json(201, ['project' => fetch_project_by_id($newId)]);
 }
 
 if ($action === 'update') {
@@ -140,6 +181,9 @@ if ($action === 'update') {
         $p['nome'], $p['imagem'], $p['tecnologias'], $p['link_linkedin'], $p['link_github'], $p['link_ver_projeto'],
         $p['descricao_pt'], $p['descricao_en'], $p['data_pt'], $p['data_en'], $p['publicado'], $id,
     ]);
+    if (projects_has_extras()) {
+        db()->prepare('UPDATE projects SET extras = ? WHERE id = ?')->execute([$p['extras'], $id]);
+    }
     send_json(200, ['project' => fetch_project_by_id($id)]);
 }
 

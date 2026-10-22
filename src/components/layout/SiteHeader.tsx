@@ -508,7 +508,7 @@ export function SiteHeader() {
           }}
           className="mt-auto pt-8 text-center"
         >
-          <p className="text-xs text-muted/70">
+          <p className="text-xs text-muted">
             {t.nav.madeBy} Luiz Souza
           </p>
         </motion.div>

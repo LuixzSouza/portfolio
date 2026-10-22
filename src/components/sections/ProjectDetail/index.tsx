@@ -17,7 +17,7 @@ import { LiveProjectButton } from "@/components/ds/LiveProjectButton";
 import { type Projeto } from "@/data/projects";
 import { projetos, caseStudySlugs } from "@/data/projects";
 import { listProjects } from "@/lib/api";
-import { withLocalProjects } from "@/lib/mergeProjects";
+import { enrichFromLocal, withLocalProjects } from "@/lib/mergeProjects";
 import { useCmsList } from "@/hooks/useCmsList";
 import { slugify } from "@/lib/slug";
 import { useLocalizedHref } from "@/lib/useLocale";
@@ -39,21 +39,15 @@ export function ProjectDetail() {
   const reduceMotion = useReducedMotion();
   const id = useSearchParams().get("id");
 
-  // Fallback estático (@/data); substituído pela API quando ela responder. Mescla
-  // o conteúdo rico do @/data (resumo/conteúdo/galeria) sobre a base da API por
-  // slug — enquanto a API ainda não carrega esses campos.
+  // Fallback estático (@/data); substituído pela API quando ela responder. Cada
+  // projeto da API é sobreposto ao local equivalente (enrichFromLocal): mantém o
+  // conteúdo rico (objetivos/desafios/aprendizados/galeria…) e o id textual que
+  // liga ao case — a API só traz os campos básicos.
   const items = useCmsList(
     listProjects,
     (data) =>
       withLocalProjects(
-        data.map((p) => {
-          const local = projetos.find(
-            (lp) => slugify(lp.nome) === p.slug || lp.nome === p.nome,
-          );
-          return local
-            ? { ...p, resumo: local.resumo, conteudo: local.conteudo, galeria: local.galeria }
-            : p;
-        }) as unknown as Projeto[],
+        data.map((p) => enrichFromLocal<Projeto>(p as never, projetos)),
         projetos,
       ),
     projetos,

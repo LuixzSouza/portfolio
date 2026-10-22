@@ -1,3 +1,4 @@
+import { getDictionary } from "@/content/dictionaries";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CertificateDetail } from "@/components/sections/CertificateDetail";
@@ -26,7 +27,7 @@ export async function generateMetadata({
     description: pickText(cert.description, lang),
     path: `/certificates/${slug}`,
     locale: lang,
-    image: cert.image,
+    image: `/og/certificate-${slug}.jpg`,
     imageAlt: cert.course,
   });
 }
@@ -66,7 +67,7 @@ export default async function CertificatePage({
       <JsonLd data={jsonLd} />
       <Breadcrumbs
         items={[
-          { name: "Sobre", path: "/about" },
+          { name: getDictionary(lang).nav.about, path: "/about" },
           { name: cert.course, path: `/certificates/${slug}` },
         ]}
         locale={lang}

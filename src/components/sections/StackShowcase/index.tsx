@@ -11,7 +11,7 @@ import { Reveal } from "@/components/ds/Reveal";
 import { useLanguage } from "@/components/ds/LanguageProvider";
 import { pickText } from "@/lib/i18n";
 import { stackTechs, stackCopy, type StackTech } from "@/data/stack";
-import { projetos } from "@/data/projects";
+import type { Projeto } from "@/data/projects";
 import { TechList } from "./TechList";
 import { TechPanel } from "./TechPanel";
 import { projectsForTech } from "./matchProjects";
@@ -21,7 +21,14 @@ import { projectsForTech } from "./matchProjects";
  * e vê, em linguagem de negócio, o que ela agrega + os projetos reais que a usam.
  * Data-driven (src/data/stack), bilíngue e acessível (tablist).
  */
-export function StackShowcase({ techs = stackTechs }: { techs?: StackTech[] }) {
+export function StackShowcase({
+  techs = stackTechs,
+  projetos,
+}: {
+  techs?: StackTech[];
+  /** Só id/nome/tecnologias — enviado enxuto pelo servidor (MainSection). */
+  projetos: Pick<Projeto, "id" | "nome" | "tecnologias">[];
+}) {
   const { lang } = useLanguage();
   const reduced = useReducedMotion() ?? false;
   const [active, setActive] = useState(0);
@@ -29,7 +36,7 @@ export function StackShowcase({ techs = stackTechs }: { techs?: StackTech[] }) {
   const activeTech = techs[active] ?? techs[0];
   const projects = useMemo(
     () => projectsForTech(activeTech, projetos),
-    [activeTech],
+    [activeTech, projetos],
   );
 
   if (!activeTech) return null;
@@ -50,7 +57,7 @@ export function StackShowcase({ techs = stackTechs }: { techs?: StackTech[] }) {
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-14">
           {/* Assimétrico: lista estreita (5) + painel largo (7) */}
           <div className="lg:col-span-5">
-            <span className="mb-4 hidden text-eyebrow uppercase tracking-widest text-muted/70 lg:block">
+            <span className="mb-4 hidden text-eyebrow uppercase tracking-widest text-muted lg:block">
               {pickText(stackCopy.hint, lang)}
             </span>
             <TechList

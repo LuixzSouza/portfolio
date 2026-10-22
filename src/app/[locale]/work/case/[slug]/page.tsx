@@ -1,3 +1,4 @@
+import { getDictionary } from "@/content/dictionaries";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CaseStudy } from "@/components/sections/CaseStudy";
@@ -31,7 +32,7 @@ export async function generateMetadata({
     description: desc,
     path: `/work/case/${slug}`,
     locale: lang,
-    image: project.ogImage ?? project.imagem,
+    image: project.ogImage ?? (project.imagem ? `/og/case-${slug}.jpg` : undefined),
     imageAlt: project.nome,
   });
 }
@@ -45,6 +46,14 @@ export default async function CaseStudyPage({
   const lang = locale as Lang;
   const project = getCaseStudy(slug);
   if (!project) notFound();
+
+  const nextFull = getCaseStudy(
+    caseStudySlugs[(caseStudySlugs.indexOf(project.id) + 1) % caseStudySlugs.length],
+  );
+  const next =
+    nextFull && nextFull.id !== project.id
+      ? { id: nextFull.id, nome: nextFull.nome, imagem: nextFull.imagem }
+      : undefined;
 
   const url = `${SITE.url}${localizedPath(`/work/case/${slug}`, lang)}`;
   const jsonLd = {
@@ -71,13 +80,13 @@ export default async function CaseStudyPage({
       <JsonLd data={jsonLd} />
       <Breadcrumbs
         items={[
-          { name: lang === "pt" ? "Projetos" : "Work", path: "/work" },
+          { name: getDictionary(lang).nav.work, path: "/work" },
           { name: project.nome, path: `/work/case/${slug}` },
         ]}
         locale={lang}
       />
       <main id="conteudo">
-        <CaseStudy slug={slug} />
+        <CaseStudy project={project} next={next} />
       </main>
       <SectionFooter />
     </>

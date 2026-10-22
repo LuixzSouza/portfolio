@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowUpRight, Github, Search, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { WorkCursor } from "@/components/sections/WorkCursor";
@@ -15,7 +15,7 @@ import { Eyebrow } from "@/components/ds/Eyebrow";
 import { Reveal } from "@/components/ds/Reveal";
 import { projetos, type Projeto } from "@/data/projects";
 import { listProjects } from "@/lib/api";
-import { withLocalProjects } from "@/lib/mergeProjects";
+import { enrichFromLocal, withLocalProjects } from "@/lib/mergeProjects";
 import { useGithubRepos } from "@/hooks/useGithubRepos";
 import { slugify } from "@/lib/slug";
 import { screenshotUrl } from "@/lib/screenshot";
@@ -56,7 +56,11 @@ export function WorkGrid() {
   // Fallback estático (dados de @/data); substituído pela API quando ela responder.
   const items = useCmsList(
     listProjects,
-    (data) => withLocalProjects(data as unknown as Projeto[], projetos),
+    (data) =>
+      withLocalProjects(
+        data.map((p) => enrichFromLocal<Projeto>(p as never, projetos)),
+        projetos,
+      ),
     projetos,
   );
   const githubRepos = useGithubRepos();
@@ -125,11 +129,14 @@ export function WorkGrid() {
         else meta.set(k, { label: tech, count: 1 });
       }),
     );
-    return [...meta.entries()]
+    const top = [...meta.entries()]
       .sort((a, b) => b[1].count - a[1].count)
-      .slice(0, MAX_FILTERS)
-      .map(([key, v]) => ({ key, label: v.label, count: v.count }));
-  }, [bySource]);
+      .slice(0, MAX_FILTERS);
+    // Tech ativa fora do top (ex.: deep-link ?tech=prisma) continua visível/removível.
+    const active = meta.get(filter);
+    if (filter !== ALL && active && !top.some(([k]) => k === filter)) top.push([filter, active]);
+    return top.map(([key, v]) => ({ key, label: v.label, count: v.count }));
+  }, [bySource, filter]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -142,6 +149,31 @@ export function WorkGrid() {
       return matchTech && matchQuery;
     });
   }, [filter, bySource, query]);
+
+  // Filtros ↔ URL (?tech=&source=&q=): link compartilhável e deep-link vindo
+  // de outras páginas (ex.: stack dos serviços). Lido só após o mount p/ não
+  // divergir do HTML exportado; escrito com replaceState (sem poluir o histórico).
+  const urlReady = useRef(false);
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const tech = params.get("tech");
+    const src = params.get("source");
+    const q = params.get("q");
+    if (tech) setFilter(tech.toLowerCase());
+    if (src === "curated" || src === "github") setSource(src);
+    if (q) setQuery(q);
+    urlReady.current = true;
+  }, []);
+  useEffect(() => {
+    if (!urlReady.current) return;
+    const url = new URL(window.location.href);
+    const set = (key: string, value: string | null) =>
+      value ? url.searchParams.set(key, value) : url.searchParams.delete(key);
+    set("tech", filter === ALL ? null : filter);
+    set("source", source === "all" ? null : source);
+    set("q", query.trim() || null);
+    if (url.href !== window.location.href) window.history.replaceState(window.history.state, "", url);
+  }, [filter, source, query]);
 
   // Volta para o início da paginação quando qualquer filtro muda.
   useEffect(() => setVisible(PAGE), [filter, source, query]);
@@ -265,7 +297,7 @@ export function WorkGrid() {
                   />
                 )}
                 <span className="relative z-10">{f.label}</span>
-                <span className={`relative z-10 text-xs ${active ? "text-background/60" : "text-muted/60"}`}>
+                <span className={`relative z-10 text-xs ${active ? "text-background/80" : "text-muted"}`}>
                   {f.count}
                 </span>
               </button>
@@ -358,7 +390,7 @@ export function WorkGrid() {
                       <Heading as="h2" size="display-sm" className="text-xl">
                         {c.nome}
                       </Heading>
-                      <span className="shrink-0 font-mono text-xs text-muted/50">
+                      <span className="shrink-0 font-mono text-xs text-muted">
                         {String(i + 1).padStart(2, "0")}
                       </span>
                     </div>

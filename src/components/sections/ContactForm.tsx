@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Container } from "@/components/ds/Container";
 import { Section } from "@/components/ds/Section";
 import { Heading } from "@/components/ds/Heading";
@@ -16,6 +16,8 @@ import { cvHref } from "@/lib/cv";
 
 type Status = "idle" | "loading" | "success" | "error";
 
+const CONTACT_EMAIL = "luiz.antoniodesouza004@gmail.com";
+
 const FIELD_CLASS =
   "rounded-xl border border-foreground/15 bg-background/40 px-4 py-3 font-roobert text-foreground outline-none transition-colors placeholder:text-muted/60 focus:border-foreground/40 focus-visible:ring-2 focus-visible:ring-foreground/30 disabled:opacity-60";
 
@@ -27,6 +29,25 @@ export function ContactForm() {
   const [focused, setFocused] = useState<ContactField>(null);
   const [hovered, setHovered] = useState<string | null>(null);
   const [attempted, setAttempted] = useState(false);
+  // Honeypot anti-spam: invisível p/ pessoas; bot que preencher é descartado no PHP.
+  const [website, setWebsite] = useState("");
+  // Validação falhou: o mascote avisa até o usuário mexer de novo no formulário.
+  // Separado de status "error" (falha de envio) para não dizer "faltou algo" à toa.
+  const [missing, setMissing] = useState(false);
+  // Blur adiado: ao pular de um campo p/ outro (ou clicar em Enviar) o foco passa
+  // por "nenhum" por um instante — sem isso a legenda piscava/reescrevia.
+  const blurTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const focusField = (f: Exclude<ContactField, null>) => {
+    if (blurTimer.current) clearTimeout(blurTimer.current);
+    setFocused(f);
+  };
+  const blurField = () => {
+    if (blurTimer.current) clearTimeout(blurTimer.current);
+    blurTimer.current = setTimeout(() => setFocused(null), 160);
+  };
+  useEffect(() => () => {
+    if (blurTimer.current) clearTimeout(blurTimer.current);
+  }, []);
 
   const nomeRef = useRef<HTMLInputElement>(null);
   const emailRef = useRef<HTMLInputElement>(null);
@@ -40,7 +61,7 @@ export function ContactForm() {
   };
 
   const channels = [
-    { key: "email", label: t.contact.channelEmail, value: "luiz.antoniodesouza004@gmail.com", href: "mailto:luiz.antoniodesouza004@gmail.com" },
+    { key: "email", label: t.contact.channelEmail, value: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` },
     { key: "whats", label: t.contact.channelWhats, value: "+55 (35) 99735-4797", href: "https://wa.me/5535997354797" },
     {
       key: "linkedin",
@@ -62,43 +83,47 @@ export function ContactForm() {
 
   function update<K extends keyof typeof form>(key: K, value: string) {
     setForm((f) => ({ ...f, [key]: value }));
+    setMissing(false);
+    // Editou depois de um envio (ok ou falho): volta ao estado normal.
+    if (status === "error" || status === "success") setStatus("idle");
   }
 
   const caption =
     status === "success"
       ? t.contact.mascotSuccess
       : status === "error"
-        ? t.contact.mascotError
+        ? t.contact.mascotSendFail
         : status === "loading"
           ? t.contact.mascotSending
-          : focused === "nome"
-            ? t.contact.mascotName
-            : focused === "email"
-              ? t.contact.mascotEmail
-              : focused === "mensagem"
-                ? t.contact.mascotMessage
-                : hovered
-                  ? channelCaption[hovered]
-                  : t.contact.mascotIdle;
+          : missing
+            ? t.contact.mascotError
+            : focused === "nome"
+              ? t.contact.mascotName
+              : focused === "email"
+                ? t.contact.mascotEmail
+                : focused === "mensagem"
+                  ? t.contact.mascotMessage
+                  : hovered
+                    ? channelCaption[hovered]
+                    : t.contact.mascotIdle;
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
+    if (status === "loading") return;
     setAttempted(true);
 
     // Valida e leva o foco direto ao primeiro campo com problema.
-    if (!form.nome.trim()) {
-      setStatus("error");
-      nomeRef.current?.focus();
-      return;
-    }
-    if (!form.email.trim() || !emailValid) {
-      setStatus("error");
-      emailRef.current?.focus();
-      return;
-    }
-    if (!form.mensagem.trim()) {
-      setStatus("error");
-      mensagemRef.current?.focus();
+    const firstInvalid = !form.nome.trim()
+      ? nomeRef
+      : !emailValid
+        ? emailRef
+        : !form.mensagem.trim()
+          ? mensagemRef
+          : null;
+    if (firstInvalid) {
+      setStatus("idle");
+      setMissing(true);
+      firstInvalid.current?.focus();
       return;
     }
 
@@ -109,9 +134,12 @@ export function ContactForm() {
       const res = await fetch("/php/sendEmail.php", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, website }),
       });
-      if (res.ok) {
+      // Só é sucesso com a resposta JSON do sendEmail.php — um 200 de outra coisa
+      // (HTML de erro, PHP servido como texto) não pode virar "Recebido!".
+      const body = (await res.json().catch(() => null)) as { message?: unknown } | null;
+      if (res.ok && typeof body?.message === "string") {
         setStatus("success");
         setForm({ nome: "", email: "", mensagem: "" });
       } else {
@@ -189,9 +217,20 @@ export function ContactForm() {
                 focused={focused}
                 nameValue={form.nome}
                 emailValue={form.email}
-                status={status}
+                status={missing ? "error" : status}
                 caption={caption}
                 hovered={hovered}
+              />
+
+              <input
+                type="text"
+                name="website"
+                value={website}
+                onChange={(e) => setWebsite(e.target.value)}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="absolute -left-[9999px] h-px w-px opacity-0"
               />
 
               <label className="flex flex-col gap-2">
@@ -200,10 +239,11 @@ export function ContactForm() {
                   ref={nomeRef}
                   type="text"
                   name="nome"
+                  maxLength={120}
                   value={form.nome}
                   onChange={(e) => update("nome", e.target.value)}
-                  onFocus={() => setFocused("nome")}
-                  onBlur={() => setFocused(null)}
+                  onFocus={() => focusField("nome")}
+                  onBlur={blurField}
                   placeholder={t.contact.namePlaceholder}
                   disabled={loading}
                   aria-invalid={invalid.nome}
@@ -219,8 +259,8 @@ export function ContactForm() {
                   name="email"
                   value={form.email}
                   onChange={(e) => update("email", e.target.value)}
-                  onFocus={() => setFocused("email")}
-                  onBlur={() => setFocused(null)}
+                  onFocus={() => focusField("email")}
+                  onBlur={blurField}
                   placeholder={t.contact.emailPlaceholder}
                   disabled={loading}
                   aria-invalid={invalid.email}
@@ -233,10 +273,11 @@ export function ContactForm() {
                 <textarea
                   ref={mensagemRef}
                   name="mensagem"
+                  maxLength={5000}
                   value={form.mensagem}
                   onChange={(e) => update("mensagem", e.target.value)}
-                  onFocus={() => setFocused("mensagem")}
-                  onBlur={() => setFocused(null)}
+                  onFocus={() => focusField("mensagem")}
+                  onBlur={blurField}
                   placeholder={t.contact.messagePlaceholder}
                   rows={5}
                   disabled={loading}
@@ -258,10 +299,20 @@ export function ContactForm() {
                   )}
                 </div>
                 {status === "error" && (
-                  <div role="alert">
+                  <div role="alert" className="flex flex-col items-start gap-3">
                     <Text size="sm" className="text-red-600">
                       {t.contact.error}
                     </Text>
+                    {/* Plano B: o texto digitado não se perde — vai pronto p/ o e-mail da pessoa. */}
+                    <a
+                      href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Contato — ${form.nome}`)}&body=${encodeURIComponent(`${form.mensagem}
+
+— ${form.nome} (${form.email})`)}`}
+                      className="inline-flex items-center gap-2 rounded-full border border-foreground/20 px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-foreground/50 hover:bg-foreground/[0.04]"
+                    >
+                      {t.contact.sendViaEmail}
+                      <ArrowUpRight className="h-4 w-4" aria-hidden />
+                    </a>
                   </div>
                 )}
               </div>

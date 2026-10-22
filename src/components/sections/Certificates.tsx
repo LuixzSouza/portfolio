@@ -39,12 +39,12 @@ export function Certificates({ items: initial = certificates }: { items?: Certif
           </Text>
         </Reveal>
 
-        <ul onMouseMove={follow} className="relative flex flex-col">
+        <div onMouseMove={follow} className="relative">
+        <ul className="flex flex-col">
           {items.map((c, i) => {
             const isActive = active === i;
             return (
-              <Reveal key={c.course} delay={(i % 2) * 0.05}>
-                <li>
+              <Reveal as="li" key={c.course} delay={(i % 2) * 0.05}>
                   <Link
                     href={loc(`/certificates/${slugify(c.course)}`)}
                     onMouseEnter={() => setActive(i)}
@@ -71,10 +71,10 @@ export function Certificates({ items: initial = certificates }: { items?: Certif
                       </span>
                     </span>
                   </Link>
-                </li>
-              </Reveal>
+                </Reveal>
             );
           })}
+        </ul>
 
           {/* Preview da imagem do certificado seguindo o cursor */}
           <motion.div
@@ -105,7 +105,7 @@ export function Certificates({ items: initial = certificates }: { items?: Certif
               ))}
             </motion.div>
           </motion.div>
-        </ul>
+        </div>
       </Container>
     </Section>
   );

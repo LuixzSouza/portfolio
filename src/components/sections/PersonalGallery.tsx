@@ -46,7 +46,7 @@ export function PersonalGallery() {
         <div className="grid items-end gap-8 lg:grid-cols-12">
           <div className="flex flex-col gap-5 lg:col-span-8">
             <Eyebrow>{g.eyebrow}</Eyebrow>
-            <Heading size="display-lg" className="max-w-[14ch] leading-[0.95]">
+            <Heading id="galeria-titulo" size="display-lg" className="max-w-[14ch] leading-[0.95]">
               <MaskReveal>{g.headingLead}</MaskReveal>
               <MaskReveal delay={0.08} className="font-serif font-normal italic text-foreground/80">
                 {g.headingEmphasis}
@@ -67,6 +67,10 @@ export function PersonalGallery() {
         onPointerMove={onPointerMove}
         onPointerUp={endDrag}
         onPointerLeave={endDrag}
+        // Faixa rolável: focável p/ quem navega por teclado (setas rolam).
+        tabIndex={0}
+        role="region"
+        aria-labelledby="galeria-titulo"
         className="mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-4 [-ms-overflow-style:none] [scrollbar-width:none] md:mt-16 md:gap-6 md:px-10 lg:cursor-grab lg:px-16 lg:active:cursor-grabbing [&::-webkit-scrollbar]:hidden"
       >
         {aboutGallery.map((item, i) => (

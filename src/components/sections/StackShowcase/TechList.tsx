@@ -86,7 +86,7 @@ export function TechList({ techs, active, onSelect, lang, reduced }: TechListPro
               >
                 {tech.name}
               </span>
-              <span className="text-eyebrow uppercase tracking-widest text-muted/70">
+              <span className="text-eyebrow uppercase tracking-widest text-muted">
                 {pickText(tech.kind, lang)}
               </span>
             </span>

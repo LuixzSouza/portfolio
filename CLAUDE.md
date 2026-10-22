@@ -69,7 +69,13 @@ npm run clean   # apaga .next, .next-dev e out (reset quando algo corromper)
 npm run test       # Vitest em watch
 npm run test:run   # Vitest uma vez (CI)
 npm run test:types # type-check só dos testes (tsconfig.vitest.json)
+npm run gen:seed   # regenera src/php/sql/seed.sql a partir de src/data/*
+npm run gen:og     # imagens OG 1200×630 (public/og/) — após trocar imagem de case/serviço
+npm run gen:icons  # ícones PNG PWA/iOS (public/icons/app/)
 ```
+
+> Banco já em produção: mudanças de schema vão como arquivos em `src/php/sql/migrations/`
+> (rodar uma vez no phpMyAdmin); o PHP deve detectar a coluna nova e funcionar sem ela.
 
 > **Testes/validação**: Vitest + Testing Library; tipos e validação de dados com **Zod**
 > (schemas em `src/lib/schemas/` são a fonte de verdade — `z.infer` gera os tipos e os
@@ -311,6 +317,30 @@ public/                # imagens, backgrounds, ícones
   `npm install` delas esbarra num bug do npm 11 (edgesOut em #loadPeerSet).
   - [x] i18n: descrições do menu mobile, rótulos abrir/fechar menu e CTAs inline foram
   para o dicionário (13 idiomas). ContactMascot sem d="undefined" (initial={false}).
+  - [x] (2026-10-22) Polimento: mascote do contato (balão único sem redigitar; validação ≠
+  falha de envio; blur adiado), honeypot + rate limit + limites no sendEmail.php; Serviços
+  completos (destaques, stack, projetos reais, FAQ — campos só no estático, mesclados em
+  useServices); cases Turn.io e Estética Ana Clara + "Próximo case"; datas de projetos só ano;
+  metadata/breadcrumbs localizados (content/pageMeta.ts, nav.home); sitemap sem duplicar
+  case×project; skills com TypeScript/Tailwind/Postgres/Prisma/Supabase/testes; ícones PNG
+  PWA/iOS (scripts/generate-icons.mjs). ⚠️ Banco de produção ainda tem a copy antiga →
+  reimportar seed.sql (services, skills, about) ou editar pelo painel.
+  Depois: filtros de /work na URL (?tech=&source=&q=) + chips da stack dos serviços linkando;
+  contato só confirma com JSON do PHP; a11y via axe (Reveal as="li", contraste, galeria
+  focável) → 0 violações fora do Sobre (iframes do Drive / texto de scroll). Bundle:
+  services/[slug], work/case/[slug] e home (MainSection → FeaturedWork/StackShowcase) recebem
+  projetos resolvidos no servidor (−32 kB cada; home 293→261 kB). OG em JPG 1200×630 gerado
+  por scripts/generate-og.mts (public/og/; rodar de novo ao trocar imagem de case/serviço) —
+  não importar @/data/projects em componente client sem necessidade.
+  - [x] Serviços: destaques/stack/projetos/FAQ editáveis no painel (coluna JSON `extras`;
+  services.php detecta se a coluna existe; useServices usa o banco quando preenchido, senão o
+  estático). ⚠️ Produção: rodar src/php/sql/migrations/2026-10-22-services-extras.sql uma vez.
+  - [x] Projetos: conteúdo do case (resumo, solução, objetivos, desafios, aprendizados) editável
+  no painel (coluna JSON `extras`; editor abre preenchido com o estático; bloco vazio → estático
+  prevalece). API sobreposta ao local via enrichFromLocal (lib/mergeProjects) em WorkGrid,
+  ProjectDetail e CaseStudy — corrige perda de objetivos/desafios e do link do case quando a API
+  responde. Galeria segue só no código. ⚠️ Produção: rodar
+  src/php/sql/migrations/2026-10-22-projects-extras.sql uma vez.
   - [ ] Publicar na Hostinger: o deploy do plugin Hostinger APAGA public_html inteiro
   (perderia php/config.php e uploads do admin) → preferir FTP/Gerenciador de Arquivos
   enviando só o conteúdo de out/. No servidor, trocar `mail_to` do php/config.php.

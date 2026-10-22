@@ -13,31 +13,34 @@ import { Text } from "@/components/ds/Text";
 import { Eyebrow } from "@/components/ds/Eyebrow";
 import { Reveal } from "@/components/ds/Reveal";
 import { ArrowButton } from "@/components/ds/ArrowButton";
-import { projetos, type Projeto } from "@/data/projects";
+import type { Projeto } from "@/data/projects";
 import { shuffle } from "@/lib/shuffle";
 import { screenshotUrl } from "@/lib/screenshot";
 import { useTranslations } from "@/content/useTranslations";
 import { useLocalizedHref } from "@/lib/useLocale";
 import { slugify } from "@/lib/slug";
 
-// Destaques entram sempre; os demais só com site no ar (o hover mostra o site real).
-const POOL = projetos.filter((p) => p.destaque || p.links.verProjeto);
+/** Campos que o card usa — a lista chega pronta do servidor (MainSection). */
+export type FeaturedProject = Pick<Projeto, "nome" | "imagem" | "destaque" | "tecnologias"> & {
+  links: { verProjeto?: string };
+};
+
 const COUNT = 6;
 // Projetos curados (destaque) vêm SEMPRE primeiro — o recrutador vê o melhor
 // trabalho, não um sorteio que pode trazer um projeto fraco. As vagas restantes
 // (se houver) são preenchidas aleatoriamente, para dar variedade.
-const PINNED = POOL.filter((p) => p.destaque);
-const REST = POOL.filter((p) => !p.destaque);
-
-export function FeaturedWork() {
+export function FeaturedWork({ pool }: { pool: FeaturedProject[] }) {
+  const PINNED = pool.filter((p) => p.destaque);
+  const REST = pool.filter((p) => !p.destaque);
   const t = useTranslations();
   const loc = useLocalizedHref();
   const { x, y, follow } = useCursorFollow();
   const [hovering, setHovering] = useState(false);
   // Random só no cliente (evita mismatch de hidratação): o SSR mostra destaques + início do resto.
-  const [items, setItems] = useState<Projeto[]>(() => [...PINNED, ...REST].slice(0, COUNT));
+  const [items, setItems] = useState<FeaturedProject[]>(() => [...PINNED, ...REST].slice(0, COUNT));
   useEffect(() => {
     setItems([...PINNED, ...shuffle(REST)].slice(0, COUNT));
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- sorteio só no mount
   }, []);
 
   return (

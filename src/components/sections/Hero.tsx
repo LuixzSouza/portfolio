@@ -33,7 +33,23 @@ export function Hero() {
   // Conteúdo nasce visível no SSR; a animação de entrada só dispara após montar
   // (evita ficar preso invisível se o JS demorar/falhar na hidratação).
   const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  // 1ª visita da sessão = a intro (Preloader) vai tocar e cobrir a tela: a
+  // cortina subindo já é a revelação. Re-animar aqui recriaria o texto com
+  // opacidade 0 e jogaria o LCP para depois da intro (~7 s no mobile). Lido no
+  // render (antes dos efeitos — o Preloader marca "intro-seen" no efeito dele).
+  const introPlaying = useRef<boolean | null>(null);
+  if (introPlaying.current === null && typeof window !== "undefined") {
+    try {
+      introPlaying.current =
+        !sessionStorage.getItem("intro-seen") &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    } catch {
+      introPlaying.current = false;
+    }
+  }
+  useEffect(() => {
+    if (!introPlaying.current) setMounted(true);
+  }, []);
 
   // --- PARALLAX DE SCROLL DA FOTO ---
   const reduced = useReducedMotion();

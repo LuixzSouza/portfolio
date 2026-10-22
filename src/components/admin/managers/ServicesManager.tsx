@@ -7,6 +7,47 @@ import { Bilingual, Checkbox, Field, ImageField, TagsInput, TextInput } from "..
 import { pair } from "../utils";
 import type { PreviewData } from "../PreviewCard";
 import { Plus, Trash2 } from "lucide-react";
+import { projetos } from "@/data/projects";
+
+const EMPTY = { pt: "", en: "" };
+const ADD_BTN =
+  "flex items-center gap-2 rounded-xl border border-foreground/15 px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-foreground/5";
+const DEL_BTN = "rounded-lg p-1.5 text-muted transition-colors hover:bg-red-500/10 hover:text-red-500";
+
+/** Bloco com título + botão "adicionar" (padrão dos editores de lista do serviço). */
+function ListBlock({ title, addLabel, onAdd, children }: {
+  title: string;
+  addLabel: string;
+  onAdd: () => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="space-y-4 rounded-2xl border border-foreground/10 p-4">
+      <div className="flex items-center justify-between">
+        <h4 className="text-sm font-semibold uppercase tracking-widest text-muted">{title}</h4>
+        <button type="button" onClick={onAdd} className={ADD_BTN}>
+          <Plus className="h-3 w-3" /> {addLabel}
+        </button>
+      </div>
+      <div className="space-y-4">{children}</div>
+    </div>
+  );
+}
+
+/** Cartão de um item da lista com cabeçalho e botão remover. */
+function ItemCard({ label, onRemove, children }: { label: string; onRemove: () => void; children: React.ReactNode }) {
+  return (
+    <div className="space-y-3 rounded-xl border border-foreground/10 bg-surface p-4">
+      <div className="flex items-center justify-between">
+        <span className="text-xs font-medium text-muted">{label}</span>
+        <button type="button" onClick={onRemove} className={DEL_BTN} aria-label={`Remover ${label}`}>
+          <Trash2 className="h-4 w-4" />
+        </button>
+      </div>
+      {children}
+    </div>
+  );
+}
 
 // --- Serviços ---
 export function ServicesManager() {
@@ -32,6 +73,10 @@ export function ServicesManager() {
         process: [],
         includes: [],
         tags: [],
+        highlights: [],
+        stack: [],
+        projects: [],
+        faq: [],
         metaTitle: { pt: "", en: "" },
         metaDescription: { pt: "", en: "" },
         publicado: true,
@@ -47,6 +92,10 @@ export function ServicesManager() {
         process: s.process.map((p) => ({ title: pair(p.title), desc: pair(p.desc) })),
         includes: s.includes.map((it) => pair(it)),
         tags: s.tags,
+        highlights: s.highlights.map((h) => ({ value: pair(h.value), label: pair(h.label) })),
+        stack: s.stack.map((g) => ({ label: pair(g.label), items: g.items })),
+        projects: s.projects,
+        faq: s.faq.map((f) => ({ q: pair(f.q), a: pair(f.a) })),
         metaTitle: pair(s.metaTitle),
         metaDescription: pair(s.metaDescription),
         publicado: s.publicado,
@@ -63,6 +112,10 @@ export function ServicesManager() {
       renderForm={(input, set) => {
         const process = input.process;
         const includes = input.includes;
+        const highlights = input.highlights ?? [];
+        const stack = input.stack ?? [];
+        const projects = input.projects ?? [];
+        const faq = input.faq ?? [];
 
         return (
           <>
@@ -228,6 +281,101 @@ export function ServicesManager() {
                 ))}
               </div>
             </div>
+
+            {/* Destaques */}
+            <ListBlock
+              title="Destaques (até 3)"
+              addLabel="Adicionar destaque"
+              onAdd={() => set({ highlights: [...highlights, { value: { ...EMPTY }, label: { ...EMPTY } }] })}
+            >
+              {highlights.map((h, i) => (
+                <ItemCard key={i} label={`Destaque ${i + 1}`} onRemove={() => set({ highlights: highlights.filter((_, idx) => idx !== i) })}>
+                  <Bilingual
+                    label="Valor em destaque"
+                    value={h.value}
+                    onChange={(value) => set({ highlights: highlights.map((x, idx) => (idx === i ? { ...x, value } : x)) })}
+                    placeholder={{ pt: "Ex: Offline-first", en: "Ex: Offline-first" }}
+                  />
+                  <Bilingual
+                    label="Legenda"
+                    value={h.label}
+                    onChange={(label) => set({ highlights: highlights.map((x, idx) => (idx === i ? { ...x, label } : x)) })}
+                    placeholder={{ pt: "Ex: PWA com service worker", en: "Ex: PWA with service worker" }}
+                  />
+                </ItemCard>
+              ))}
+            </ListBlock>
+
+            {/* Stack por camada */}
+            <ListBlock
+              title="Stack que uso (por camada)"
+              addLabel="Adicionar camada"
+              onAdd={() => set({ stack: [...stack, { label: { ...EMPTY }, items: [] }] })}
+            >
+              {stack.map((g, i) => (
+                <ItemCard key={i} label={`Camada ${i + 1}`} onRemove={() => set({ stack: stack.filter((_, idx) => idx !== i) })}>
+                  <Bilingual
+                    label="Nome da camada"
+                    value={g.label}
+                    onChange={(label) => set({ stack: stack.map((x, idx) => (idx === i ? { ...x, label } : x)) })}
+                    placeholder={{ pt: "Ex: Dados", en: "Ex: Data" }}
+                  />
+                  <TagsInput
+                    label="Tecnologias (viram link p/ /work?tech= quando há projeto com elas)"
+                    value={g.items}
+                    onChange={(items) => set({ stack: stack.map((x, idx) => (idx === i ? { ...x, items } : x)) })}
+                    placeholder="Next.js, Prisma..."
+                  />
+                </ItemCard>
+              ))}
+            </ListBlock>
+
+            {/* Projetos relacionados */}
+            <div className="space-y-3 rounded-2xl border border-foreground/10 p-4">
+              <h4 className="text-sm font-semibold uppercase tracking-widest text-muted">
+                Onde já fiz isso (projetos) — {projects.length} selecionado(s)
+              </h4>
+              <div className="grid max-h-64 gap-1 overflow-y-auto sm:grid-cols-2">
+                {projetos.map((proj) => {
+                  const checked = projects.includes(proj.id);
+                  return (
+                    <label key={proj.id} className="flex cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-sm hover:bg-foreground/5">
+                      <input
+                        type="checkbox"
+                        checked={checked}
+                        onChange={() =>
+                          set({ projects: checked ? projects.filter((id) => id !== proj.id) : [...projects, proj.id] })
+                        }
+                      />
+                      {proj.nome}
+                    </label>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* FAQ */}
+            <ListBlock
+              title="Perguntas frequentes"
+              addLabel="Adicionar pergunta"
+              onAdd={() => set({ faq: [...faq, { q: { ...EMPTY }, a: { ...EMPTY } }] })}
+            >
+              {faq.map((f, i) => (
+                <ItemCard key={i} label={`Pergunta ${i + 1}`} onRemove={() => set({ faq: faq.filter((_, idx) => idx !== i) })}>
+                  <Bilingual
+                    label="Pergunta"
+                    value={f.q}
+                    onChange={(q) => set({ faq: faq.map((x, idx) => (idx === i ? { ...x, q } : x)) })}
+                  />
+                  <Bilingual
+                    label="Resposta"
+                    value={f.a}
+                    multiline
+                    onChange={(a) => set({ faq: faq.map((x, idx) => (idx === i ? { ...x, a } : x)) })}
+                  />
+                </ItemCard>
+              ))}
+            </ListBlock>
 
             <TagsInput
               label="Tags do serviço"

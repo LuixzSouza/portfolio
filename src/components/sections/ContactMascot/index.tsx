@@ -179,18 +179,7 @@ export function ContactMascot(props: ContactMascotProps) {
         style={{ x: bubbleX }}
         className="relative flex h-10 items-center justify-center z-20"
       >
-        <AnimatePresence mode="wait">
-          <motion.span
-            key={props.caption}
-            initial={{ opacity: 0, y: 10, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -10, scale: 0.95 }}
-            transition={{ type: "spring", stiffness: 300, damping: 25 }}
-            className="rounded-full bg-foreground px-6 py-2.5 text-center text-[15px] font-medium tracking-wide text-background shadow-2xl"
-          >
-            <SmartBubble text={props.caption} emotion={primary} />
-          </motion.span>
-        </AnimatePresence>
+        <SmartBubble text={props.caption} emotion={primary} />
       </motion.div>
     </div>
   );

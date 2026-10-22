@@ -65,7 +65,15 @@ npm run dev          # http://localhost:3000
 1. `npm run build` gera `out/` com o site e a API PHP (sem `config.php` e sem SQL).
 2. Envie o **conteúdo** de `out/` para `public_html`.
 3. No servidor, mantenha `public_html/php/config.php` (modelo em `src/php/config.example.php`).
-4. Banco: importe `src/php/sql/schema.sql` e `seed.sql` (gerado por `scripts/generate-seed.mts`).
+4. Banco: importe `src/php/sql/schema.sql` e `seed.sql` (gerado por `npm run gen:seed`).
+5. Banco que já existia: rode, uma vez cada e em ordem, os arquivos de `src/php/sql/migrations/`
+   (ex.: colunas `extras` de serviços e projetos). Até rodar, a API funciona sem esses campos.
+   "Duplicate column" significa que a migração já foi aplicada.
+6. Trocou imagem de case/serviço? Rode `npm run gen:og` antes do build
+   (imagens de compartilhamento 1200×630 em `public/og/`).
+7. Depois de publicar: `npm run check:prod` confere o site no ar (API/banco, SMTP do contato,
+   migrações, bloqueios do `.htaccess`, 404 real, redirects de URLs antigas, imagens OG).
+   Só faz leituras.
 
 ## 📂 Estrutura
 

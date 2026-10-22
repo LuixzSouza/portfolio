@@ -6,6 +6,40 @@ import { EntityManager } from "../EntityManager";
 import { Bilingual, Checkbox, Field, ImageField, TagsInput, TextInput } from "../fields";
 import { pair } from "../utils";
 import type { PreviewData } from "../PreviewCard";
+import { projetos } from "@/data/projects";
+import { slugify } from "@/lib/slug";
+import type { LocalizedList, LocalizedText } from "@/lib/i18n";
+
+type CaseListKey = "conteudo" | "objetivos" | "desafios" | "aprendizados";
+const CASE_LISTS: { key: CaseListKey; label: string; help: string }[] = [
+  { key: "conteudo", label: "A solução (parágrafos)", help: "Um parágrafo por linha." },
+  { key: "objetivos", label: "Objetivos", help: "Um item por linha." },
+  { key: "desafios", label: "Desafios", help: "Um item por linha. Com desafios preenchidos o projeto vira um case." },
+  { key: "aprendizados", label: "Aprendizados", help: "Um item por linha." },
+];
+
+/** LocalizedList → {pt:[], en:[]} (só pt/en são editáveis no painel). */
+function listPair(v?: LocalizedList): { pt: string[]; en: string[] } {
+  if (!v) return { pt: [], en: [] };
+  if (Array.isArray(v)) return { pt: v, en: [] };
+  return { pt: v.pt ?? [], en: v.en ?? [] };
+}
+
+/**
+ * Conteúdo do case: o do banco quando existe; senão o do estático (@/data) —
+ * assim o editor já abre com o texto atual em vez de campos vazios.
+ */
+function caseFields(p: Project) {
+  const local = projetos.find((lp) => slugify(lp.nome) === p.slug || lp.nome === p.nome);
+  const text = (api?: LocalizedText, fallback?: LocalizedText) => pair(api ?? fallback);
+  return {
+    resumo: text(p.resumo, local?.resumo),
+    conteudo: listPair(p.conteudo ?? local?.conteudo),
+    objetivos: listPair(p.objetivos ?? local?.objetivos),
+    desafios: listPair(p.desafios ?? local?.desafios),
+    aprendizados: listPair(p.aprendizados ?? local?.aprendizados),
+  };
+}
 
 // --- Projetos ---
 export function ProjectsManager() {
@@ -25,7 +59,11 @@ export function ProjectsManager() {
       emptyInput={{
         nome: "", imagem: "", tecnologias: [],
         links: { linkedin: "", github: "", verProjeto: "" },
-        descricao: { pt: "", en: "" }, data: { pt: "", en: "" }, publicado: true,
+        descricao: { pt: "", en: "" }, data: { pt: "", en: "" },
+        resumo: { pt: "", en: "" },
+        conteudo: { pt: [], en: [] }, objetivos: { pt: [], en: [] },
+        desafios: { pt: [], en: [] }, aprendizados: { pt: [], en: [] },
+        publicado: true,
       }}
       toInput={(p) => ({
         nome: p.nome,
@@ -38,6 +76,7 @@ export function ProjectsManager() {
         },
         descricao: pair(p.descricao),
         data: pair(p.data),
+        ...caseFields(p),
         publicado: p.publicado,
       })}
       toPreview={(p): PreviewData => ({
@@ -120,6 +159,33 @@ export function ProjectsManager() {
               placeholder="https://meusite.com.br"
             />
           </Field>
+
+          {/* Estudo de caso */}
+          <div className="space-y-4 rounded-2xl border border-foreground/10 p-4">
+            <h4 className="text-sm font-semibold uppercase tracking-widest text-muted">
+              Estudo de caso (opcional)
+            </h4>
+            <Bilingual
+              label="Resumo (frase de abertura do case)"
+              value={input.resumo ?? { pt: "", en: "" }}
+              onChange={(resumo) => set({ resumo })}
+              multiline
+            />
+            {CASE_LISTS.map(({ key, label, help }) => {
+              const v = input[key] ?? { pt: [], en: [] };
+              return (
+                <Bilingual
+                  key={key}
+                  label={label}
+                  helpText={help}
+                  multiline
+                  // Linhas cruas (inclusive vazias) p/ o Enter funcionar; o PHP descarta as vazias.
+                  value={{ pt: v.pt.join("\n"), en: v.en.join("\n") }}
+                  onChange={(t) => set({ [key]: { pt: t.pt.split("\n"), en: t.en.split("\n") } })}
+                />
+              );
+            })}
+          </div>
 
           <Checkbox
             label="Projeto publicado"

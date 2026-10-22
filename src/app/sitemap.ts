@@ -23,7 +23,8 @@ const ROUTES: RouteDef[] = [
   ...serviceSlugs.map((slug) => ({ path: `/services/${slug}`, changeFrequency: "monthly" as const, priority: 0.85 })),
   ...caseStudySlugs.map((slug) => ({ path: `/work/case/${slug}`, changeFrequency: "yearly" as const, priority: 0.7 })),
   ...certificateSlugs.map((slug) => ({ path: `/certificates/${slug}`, changeFrequency: "yearly" as const, priority: 0.5 })),
-  ...projetos.map((p) => ({ path: `/project?id=${slugify(p.nome)}`, changeFrequency: "yearly" as const, priority: 0.6 })),
+  // Projeto com case já tem URL canônica em /work/case — não duplica com /project?id=.
+  ...projetos.filter((p) => !caseStudySlugs.includes(p.id)).map((p) => ({ path: `/project?id=${slugify(p.nome)}`, changeFrequency: "yearly" as const, priority: 0.6 })),
 ];
 
 /** Monta a URL com prefixo de idioma. ("/about","en") → ".../en/about" */

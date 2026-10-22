@@ -22,6 +22,8 @@ export function useCertificates(initial: Certificate[] = []): Certificate[] {
         image: c.image ?? "",
         description: c.description ?? { pt: "", en: "" },
         skills: c.skills,
+        // A API ainda não tem esse campo: mantém o do estático (mesmo curso).
+        credentialUrl: initial.find((i) => i.course === c.course)?.credentialUrl,
       })),
     initial,
   );

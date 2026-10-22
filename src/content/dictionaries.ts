@@ -23,6 +23,7 @@ export interface Dictionary {
     closeMenu: string;
   };
   nav: {
+    home: string;
     work: string;
     services: string;
     about: string;
@@ -155,6 +156,8 @@ export interface Dictionary {
     mascotMessage: string;
     mascotSuccess: string;
     mascotError: string;
+    mascotSendFail: string;
+    sendViaEmail: string;
     mascotSending: string;
     channelEmail: string;
     channelWhats: string;
@@ -212,6 +215,7 @@ export interface Dictionary {
     skills: string;
     about: string;
     viewPdf: string;
+    verify: string;
     others: string;
   };
   notFound: {
@@ -243,6 +247,7 @@ const pt: Dictionary = {
     closeMenu: "Fechar menu",
   },
   nav: {
+    home: "Início",
     work: "Trabalhos",
     services: "Serviços",
     about: "Sobre",
@@ -396,6 +401,8 @@ const pt: Dictionary = {
     mascotMessage: "Pode escrever — não vou espiar.",
     mascotSuccess: "Recebido! Logo te respondo.",
     mascotError: "Acho que faltou preencher algo.",
+    mascotSendFail: "Ops, não consegui enviar. Tenta de novo?",
+    sendViaEmail: "Enviar pelo meu e-mail",
     mascotSending: "Enviando sua mensagem…",
     channelEmail: "E-mail",
     channelWhats: "WhatsApp",
@@ -452,6 +459,7 @@ const pt: Dictionary = {
     skills: "Competências",
     about: "Sobre o certificado",
     viewPdf: "Ver certificado (PDF)",
+    verify: "Verificar credencial",
     others: "Outros certificados",
   },
   notFound: {
@@ -483,6 +491,7 @@ const en: Dictionary = {
     closeMenu: "Close menu",
   },
   nav: {
+    home: "Home",
     work: "Work",
     services: "Services",
     about: "About",
@@ -636,6 +645,8 @@ const en: Dictionary = {
     mascotMessage: "Go ahead — I won't peek.",
     mascotSuccess: "Got it! I'll reply soon.",
     mascotError: "Looks like something's missing.",
+    mascotSendFail: "Oops, couldn't send it. Try again?",
+    sendViaEmail: "Send from my email",
     mascotSending: "Sending your message…",
     channelEmail: "Email",
     channelWhats: "WhatsApp",
@@ -692,6 +703,7 @@ const en: Dictionary = {
     skills: "Skills",
     about: "About this certificate",
     viewPdf: "View certificate (PDF)",
+    verify: "Verify credential",
     others: "Other certificates",
   },
   notFound: {
@@ -723,6 +735,7 @@ const es: Dictionary = {
     closeMenu: "Cerrar menú",
   },
   nav: {
+    home: "Inicio",
     work: "Proyectos",
     services: "Servicios",
     about: "Acerca de",
@@ -876,6 +889,8 @@ const es: Dictionary = {
     mascotMessage: "Adelante — no voy a espiar.",
     mascotSuccess: "¡Recibido! Te respondo pronto.",
     mascotError: "Parece que falta completar algo.",
+    mascotSendFail: "Vaya, no pude enviarlo. ¿Lo intentas de nuevo?",
+    sendViaEmail: "Enviar desde mi correo",
     mascotSending: "Enviando tu mensaje…",
     channelEmail: "Correo",
     channelWhats: "WhatsApp",
@@ -929,6 +944,7 @@ const es: Dictionary = {
     skills: "Habilidades",
     about: "Acerca del certificado",
     viewPdf: "Ver certificado (PDF)",
+    verify: "Verificar credencial",
     others: "Otros certificados",
   },
   notFound: {
@@ -960,6 +976,7 @@ const fr: Dictionary = {
     closeMenu: "Fermer le menu",
   },
   nav: {
+    home: "Accueil",
     work: "Projets",
     services: "Services",
     about: "À propos",
@@ -1113,6 +1130,8 @@ const fr: Dictionary = {
     mascotMessage: "Allez-y — je ne regarderai pas.",
     mascotSuccess: "Reçu ! Je vous réponds bientôt.",
     mascotError: "Il semble qu'il manque quelque chose.",
+    mascotSendFail: "Oups, l'envoi a échoué. On réessaie ?",
+    sendViaEmail: "Envoyer depuis ma messagerie",
     mascotSending: "Envoi de votre message…",
     channelEmail: "E-mail",
     channelWhats: "WhatsApp",
@@ -1166,6 +1185,7 @@ const fr: Dictionary = {
     skills: "Compétences",
     about: "À propos du certificat",
     viewPdf: "Voir le certificat (PDF)",
+    verify: "Vérifier le certificat",
     others: "Autres certificats",
   },
   notFound: {
@@ -1197,6 +1217,7 @@ const de: Dictionary = {
     closeMenu: "Menü schließen",
   },
   nav: {
+    home: "Startseite",
     work: "Projekte",
     services: "Leistungen",
     about: "Über mich",
@@ -1350,6 +1371,8 @@ const de: Dictionary = {
     mascotMessage: "Los geht's — ich werde nicht spionieren.",
     mascotSuccess: "Erhalten! Ich antworte bald.",
     mascotError: "Es sieht so aus, als würde etwas fehlen.",
+    mascotSendFail: "Hoppla, das Senden hat nicht geklappt. Nochmal?",
+    sendViaEmail: "Über mein E-Mail senden",
     mascotSending: "Deine Nachricht wird gesendet…",
     channelEmail: "E-Mail",
     channelWhats: "WhatsApp",
@@ -1403,6 +1426,7 @@ const de: Dictionary = {
     skills: "Fähigkeiten",
     about: "Über dieses Zertifikat",
     viewPdf: "Zertifikat anzeigen (PDF)",
+    verify: "Nachweis prüfen",
     others: "Weitere Zertifikate",
   },
   notFound: {
@@ -1434,6 +1458,7 @@ const it: Dictionary = {
     closeMenu: "Chiudi menu",
   },
   nav: {
+    home: "Home",
     work: "Progetti",
     services: "Servizi",
     about: "Chi sono",
@@ -1587,6 +1612,8 @@ const it: Dictionary = {
     mascotMessage: "Avanti — non sbirco.",
     mascotSuccess: "Ricevuto! Ti rispondo presto.",
     mascotError: "Sembra manchi qualcosa.",
+    mascotSendFail: "Ops, non sono riuscito a inviarlo. Riprovi?",
+    sendViaEmail: "Invia dalla mia email",
     mascotSending: "Invio il tuo messaggio…",
     channelEmail: "Email",
     channelWhats: "WhatsApp",
@@ -1640,6 +1667,7 @@ const it: Dictionary = {
     skills: "Competenze",
     about: "Sul certificato",
     viewPdf: "Visualizza certificato (PDF)",
+    verify: "Verifica credenziale",
     others: "Altri certificati",
   },
   notFound: {
@@ -1671,6 +1699,7 @@ const zh: Dictionary = {
     closeMenu: "关闭菜单",
   },
   nav: {
+    home: "首页",
     work: "作品",
     services: "服务",
     about: "关于",
@@ -1824,6 +1853,8 @@ const zh: Dictionary = {
     mascotMessage: "继续吧——我不会偷看。",
     mascotSuccess: "已收到！我会尽快回复。",
     mascotError: "似乎缺少什么。",
+    mascotSendFail: "哎呀，发送失败了。再试一次？",
+    sendViaEmail: "用我的邮箱发送",
     mascotSending: "正在发送您的信息…",
     channelEmail: "电子邮件",
     channelWhats: "WhatsApp",
@@ -1877,6 +1908,7 @@ const zh: Dictionary = {
     skills: "技能",
     about: "关于此证书",
     viewPdf: "查看证书 (PDF)",
+    verify: "验证证书",
     others: "其他证书",
   },
   notFound: {
@@ -1908,6 +1940,7 @@ const ja: Dictionary = {
     closeMenu: "メニューを閉じる",
   },
   nav: {
+    home: "ホーム",
     work: "ポートフォリオ",
     services: "サービス",
     about: "について",
@@ -2061,6 +2094,8 @@ const ja: Dictionary = {
     mascotMessage: "どうぞ——覗きません。",
     mascotSuccess: "受け取りました！すぐに返信します。",
     mascotError: "何か足りないようです。",
+    mascotSendFail: "送信できませんでした。もう一度試しますか？",
+    sendViaEmail: "自分のメールで送る",
     mascotSending: "メッセージを送信中…",
     channelEmail: "メール",
     channelWhats: "WhatsApp",
@@ -2114,6 +2149,7 @@ const ja: Dictionary = {
     skills: "スキル",
     about: "この証明書について",
     viewPdf: "証明書を見る (PDF)",
+    verify: "資格を確認",
     others: "その他の証明書",
   },
   notFound: {
@@ -2145,6 +2181,7 @@ const ru: Dictionary = {
     closeMenu: "Закрыть меню",
   },
   nav: {
+    home: "Главная",
     work: "Работы",
     services: "Услуги",
     about: "Обо мне",
@@ -2298,6 +2335,8 @@ const ru: Dictionary = {
     mascotMessage: "Вперед — я не буду подглядывать.",
     mascotSuccess: "Получено! Я отвечу скоро.",
     mascotError: "Похоже, чего-то не хватает.",
+    mascotSendFail: "Упс, не удалось отправить. Попробуем ещё раз?",
+    sendViaEmail: "Отправить с моей почты",
     mascotSending: "Отправка вашего сообщения…",
     channelEmail: "Электронная почта",
     channelWhats: "WhatsApp",
@@ -2351,6 +2390,7 @@ const ru: Dictionary = {
     skills: "Навыки",
     about: "Об этом сертификате",
     viewPdf: "Просмотреть сертификат (PDF)",
+    verify: "Проверить сертификат",
     others: "Другие сертификаты",
   },
   notFound: {
@@ -2382,6 +2422,7 @@ const ar: Dictionary = {
     closeMenu: "إغلاق القائمة",
   },
   nav: {
+    home: "الرئيسية",
     work: "الأعمال",
     services: "الخدمات",
     about: "حول",
@@ -2535,6 +2576,8 @@ const ar: Dictionary = {
     mascotMessage: "تفضل — لن أتجسس.",
     mascotSuccess: "تم الاستقبال! سأجيب قريبا.",
     mascotError: "يبدو أن هناك شيء مفقود.",
+    mascotSendFail: "عذرًا، تعذّر الإرسال. هل نحاول مجددًا؟",
+    sendViaEmail: "الإرسال من بريدي",
     mascotSending: "إرسال رسالتك...",
     channelEmail: "البريد الإلكتروني",
     channelWhats: "واتساب",
@@ -2588,6 +2631,7 @@ const ar: Dictionary = {
     skills: "المهارات",
     about: "حول هذه الشهادة",
     viewPdf: "عرض الشهادة (PDF)",
+    verify: "التحقق من الشهادة",
     others: "شهادات أخرى",
   },
   notFound: {
@@ -2619,6 +2663,7 @@ const hi: Dictionary = {
     closeMenu: "मेनू बंद करें",
   },
   nav: {
+    home: "होम",
     work: "काम",
     services: "सेवाएं",
     about: "परिचय",
@@ -2772,6 +2817,8 @@ const hi: Dictionary = {
     mascotMessage: "आगे बढ़ें — मैं नहीं देखूंगा।",
     mascotSuccess: "प्राप्त हुआ! मैं जल्द ही जवाब दूंगा।",
     mascotError: "लगता है कुछ गायब है।",
+    mascotSendFail: "उफ़, भेज नहीं पाया। फिर से कोशिश करें?",
+    sendViaEmail: "मेरे ईमेल से भेजें",
     mascotSending: "आपका संदेश भेज रहे हैं…",
     channelEmail: "ईमेल",
     channelWhats: "व्हाट्सएप",
@@ -2825,6 +2872,7 @@ const hi: Dictionary = {
     skills: "कौशल",
     about: "इस प्रमाणपत्र के बारे में",
     viewPdf: "प्रमाणपत्र देखें (PDF)",
+    verify: "प्रमाणपत्र सत्यापित करें",
     others: "अन्य प्रमाणपत्र",
   },
   notFound: {
@@ -2856,6 +2904,7 @@ const ko: Dictionary = {
     closeMenu: "메뉴 닫기",
   },
   nav: {
+    home: "홈",
     work: "작업",
     services: "서비스",
     about: "정보",
@@ -3009,6 +3058,8 @@ const ko: Dictionary = {
     mascotMessage: "괜찮습니다 — 몰래 보지 않겠습니다.",
     mascotSuccess: "받았습니다! 곧 답변하겠습니다.",
     mascotError: "뭔가 빠진 것 같네요.",
+    mascotSendFail: "앗, 전송하지 못했어요. 다시 시도할까요?",
+    sendViaEmail: "내 이메일로 보내기",
     mascotSending: "메시지를 전송 중입니다…",
     channelEmail: "이메일",
     channelWhats: "WhatsApp",
@@ -3062,6 +3113,7 @@ const ko: Dictionary = {
     skills: "기술",
     about: "이 인증서에 대해",
     viewPdf: "인증서 보기 (PDF)",
+    verify: "자격 증명 확인",
     others: "다른 인증서",
   },
   notFound: {
@@ -3093,6 +3145,7 @@ const id: Dictionary = {
     closeMenu: "Tutup menu",
   },
   nav: {
+    home: "Beranda",
     work: "Pekerjaan",
     services: "Layanan",
     about: "Tentang",
@@ -3246,6 +3299,8 @@ const id: Dictionary = {
     mascotMessage: "Silakan — saya tidak akan mengintip.",
     mascotSuccess: "Diterima! Saya akan membalas segera.",
     mascotError: "Tampaknya ada yang hilang.",
+    mascotSendFail: "Ups, gagal terkirim. Coba lagi?",
+    sendViaEmail: "Kirim lewat email saya",
     mascotSending: "Mengirim pesan Anda…",
     channelEmail: "Email",
     channelWhats: "WhatsApp",
@@ -3299,6 +3354,7 @@ const id: Dictionary = {
     skills: "Keterampilan",
     about: "Tentang sertifikat ini",
     viewPdf: "Lihat sertifikat (PDF)",
+    verify: "Verifikasi kredensial",
     others: "Sertifikat lainnya",
   },
   notFound: {
