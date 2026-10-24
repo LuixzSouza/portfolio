@@ -45,6 +45,27 @@ interface GridItem {
   live: boolean;
 }
 
+// Grafias diferentes da mesma tech (dados curados × tópicos do GitHub) viram um filtro só.
+const TECH_ALIASES: Record<string, string> = {
+  tailwind: "tailwind css",
+  tailwindcss: "tailwind css",
+  "next": "next.js",
+  nextjs: "next.js",
+  node: "node.js",
+  nodejs: "node.js",
+  reactjs: "react",
+  html: "html5",
+  css: "css3",
+  js: "javascript",
+  ts: "typescript",
+  postgres: "postgresql",
+  "styled-components": "styled components",
+};
+const techKey = (tech: string) => {
+  const k = tech.trim().toLowerCase();
+  return TECH_ALIASES[k] ?? k;
+};
+
 export function WorkGrid() {
   const t = useTranslations();
   const { lang } = useLanguage();
@@ -123,9 +144,12 @@ export function WorkGrid() {
     const meta = new Map<string, { label: string; count: number }>();
     bySource.forEach((c) =>
       c.techs.forEach((tech) => {
-        const k = tech.toLowerCase();
+        const k = techKey(tech);
         const cur = meta.get(k);
-        if (cur) cur.count += 1;
+        if (cur) {
+          cur.count += 1;
+          if (tech.length > cur.label.length) cur.label = tech; // grafia mais completa
+        }
         else meta.set(k, { label: tech, count: 1 });
       }),
     );
@@ -141,7 +165,7 @@ export function WorkGrid() {
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return bySource.filter((c) => {
-      const matchTech = filter === ALL || c.techs.some((tech) => tech.toLowerCase() === filter);
+      const matchTech = filter === ALL || c.techs.some((tech) => techKey(tech) === filter);
       const matchQuery =
         !q ||
         c.nome.toLowerCase().includes(q) ||
@@ -159,7 +183,7 @@ export function WorkGrid() {
     const tech = params.get("tech");
     const src = params.get("source");
     const q = params.get("q");
-    if (tech) setFilter(tech.toLowerCase());
+    if (tech) setFilter(techKey(tech));
     if (src === "curated" || src === "github") setSource(src);
     if (q) setQuery(q);
     urlReady.current = true;
@@ -332,7 +356,7 @@ export function WorkGrid() {
                   whileFocus="hover"
                   whileTap={{ scale: 0.96 }}
                 >
-                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl border border-foreground/10 bg-surface-2">
+                  <div className="relative aspect-[3/2] w-full overflow-hidden rounded-3xl border border-foreground/10 bg-surface-2">
                     <WorkCardMedia
                       image={c.image}
                       hoverSrc={c.hoverSrc}

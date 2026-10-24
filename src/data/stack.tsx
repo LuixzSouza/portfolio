@@ -56,7 +56,7 @@ export const stackTechs: StackTech[] = [
   {
     slug: "nextjs",
     name: "Next.js",
-    logo: "/icons/next.svg",
+    logo: "/icons/next.webp",
     accent: "120 120 120",
     kind: { pt: "Framework web", en: "Web framework" },
     tagline: {
@@ -72,7 +72,7 @@ export const stackTechs: StackTech[] = [
   {
     slug: "react",
     name: "React",
-    logo: "/icons/React.svg",
+    logo: "/icons/React.webp",
     accent: "97 218 251",
     kind: { pt: "Interface", en: "Interface" },
     tagline: {
@@ -136,7 +136,7 @@ export const stackTechs: StackTech[] = [
   {
     slug: "mysql",
     name: "MySQL",
-    logo: "/icons/mysql.svg",
+    logo: "/icons/mysql.webp",
     accent: "0 117 143",
     kind: { pt: "Banco de dados", en: "Database" },
     tagline: {

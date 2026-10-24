@@ -227,7 +227,7 @@ export function Hero() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 8, scale: 0.95 }}
                     transition={{ delay: 1.2, duration: 0.5 }}
-                    className="absolute bottom-4 left-1/2 z-30 -translate-x-1/2"
+                    className="absolute bottom-4 left-1/2 z-30 -translate-x-1/2 [@media(hover:none)]:hidden"
                   >
                     <motion.span
                       animate={{ y: [0, -3, 0] }}

@@ -30,6 +30,9 @@ const SOCIAL = [
 
 const EMAIL = "luiz.antoniodesouza004@gmail.com";
 
+// Ano do build: fallback do SSR (o client troca pelo ano atual após o mount).
+const BUILD_YEAR = new Date().getFullYear();
+
 export function SectionFooter({ className = "" }: { className?: string }) {
   const t = useTranslations();
   const pathname = usePathname();
@@ -85,6 +88,8 @@ export function SectionFooter({ className = "" }: { className?: string }) {
   return (
     <Section as="footer" id="footer" className={`overflow-hidden border-t border-foreground/10 pb-10 md:pb-12 lg:pb-16 ${className}`}>
       <Container>
+        {/* Na própria página de contato o CTA "Vamos conversar" seria redundante. */}
+        {!isActive("/contact") && (
         <motion.div 
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -103,6 +108,7 @@ export function SectionFooter({ className = "" }: { className?: string }) {
             </ArrowButton>
           </div>
         </motion.div>
+        )}
 
         <motion.div 
           variants={containerVariants}
@@ -196,11 +202,8 @@ export function SectionFooter({ className = "" }: { className?: string }) {
         <div className="mt-10 flex flex-col gap-3 border-t border-foreground/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <Text size="sm" tone="muted">
-              © 2021 — {mounted ? year : "2025"} Luiz Antônio de Souza
+              © 2021 — {mounted ? year : BUILD_YEAR} Luiz Antônio de Souza
             </Text>
-            <AnimatedLink href={href("/styleguide")} className="text-xs text-muted">
-              Styleguide
-            </AnimatedLink>
           </div>
           <div className="flex items-center gap-2 text-sm">
             <span className="text-muted">{t.footer.madeIn}</span>

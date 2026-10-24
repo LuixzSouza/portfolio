@@ -3,6 +3,8 @@ import { getDictionary } from "@/content/dictionaries";
 // Componentes
 import { AboutHero } from "@/components/sections/AboutHero"
 import { Story } from "@/components/sections/Story"
+import { Timeline } from "@/components/sections/Timeline"
+import { Skills } from "@/components/sections/Skills"
 import { PersonalGallery } from "@/components/sections/PersonalGallery"
 import { VideoStory } from "@/components/sections/VideoStory"
 import { Certificates } from "@/components/sections/Certificates"
@@ -39,8 +41,10 @@ export default async function About({
             <main id="conteudo">
                 <AboutHero/>
                 <Story/>
+                <Timeline/>
                 <PersonalGallery/>
                 <VideoStory/>
+                <Skills/>
                 <Certificates/>
                 <Testimonials/>
             </main>

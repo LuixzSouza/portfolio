@@ -73,7 +73,7 @@ export function FeaturedWork({ pool }: { pool: FeaturedProject[] }) {
                 whileFocus="hover"
                 whileTap={{ scale: 0.98 }}
               >
-                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl border border-foreground/10 bg-surface-2">
+                <div className="relative aspect-[3/2] w-full overflow-hidden rounded-3xl border border-foreground/10 bg-surface-2">
                   <WorkCardMedia
                     image={p.imagem}
                     hoverSrc={p.links.verProjeto ? screenshotUrl(p.links.verProjeto) : undefined}

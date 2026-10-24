@@ -4,7 +4,7 @@ import { projetos, caseStudySlugs } from "@/data/projects";
 import { slugify } from "@/lib/slug";
 import { serviceSlugs } from "@/data/services";
 import { certificateSlugs } from "@/data/certificates";
-import { LOCALES } from "@/lib/locales";
+import { DEFAULT_LOCALE, LOCALES } from "@/lib/locales";
 
 export const dynamic = "force-static";
 
@@ -38,9 +38,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Uma entrada por (rota × idioma), cada uma listando os hreflang alternates.
   return ROUTES.flatMap((route) => {
-    const languages = Object.fromEntries(
-      LOCALES.map((l) => [l.html, url(route.path, l.code)]),
-    );
+    const languages = Object.fromEntries([
+      ...LOCALES.map((l) => [l.html, url(route.path, l.code)]),
+      ["x-default", url(route.path, DEFAULT_LOCALE)],
+    ]);
     return LOCALES.map((l) => ({
       url: url(route.path, l.code),
       lastModified: now,

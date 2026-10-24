@@ -341,6 +341,18 @@ public/                # imagens, backgrounds, ícones
   ProjectDetail e CaseStudy — corrige perda de objetivos/desafios e do link do case quando a API
   responde. Galeria segue só no código. ⚠️ Produção: rodar
   src/php/sql/migrations/2026-10-22-projects-extras.sql uma vez.
+  - [x] (2026-10-23) Login do admin com anti força bruta (5 falhas/15 min por IP → 429 +
+  Retry-After, em auth.php) e CI no GitHub Actions (.github/workflows/ci.yml: lint, tsc,
+  test:types, test:run, build, php -l). ⚠️ auth.php exige reupload do php/ no servidor.
+  - [x] (2026-10-23) Layout: home enxuta (Hero → Serviços → Trabalhos → Stack → Depoimentos);
+  Trajetória e Skills foram para /about (eram 3 blocos de "tecnologias" seguidos na home).
+  Cards de projeto em 3:2 (prints são 16:10/4:3 — 4:3 cortava as laterais). Capa do Silver
+  Ocean refeita sem banner de cookies/chat. Ícones pesados (netlify/React/next…) → WebP 128px.
+  Sitemap com x-default; robots bloqueia /admin, /php/, /*/styleguide.
+  - [x] (2026-10-24) LanguageToggle compacto (globo + código "PT"; emoji de bandeira não
+  renderiza no Windows); dica "Passe o mouse" do Hero oculta em touch; filtros de /work
+  unificam grafias (TECH_ALIASES em WorkGrid: Tailwind→Tailwind CSS etc.); Footer sem CTA
+  na própria /contact e sem link público de Styleguide.
   - [ ] Publicar na Hostinger: o deploy do plugin Hostinger APAGA public_html inteiro
   (perderia php/config.php e uploads do admin) → preferir FTP/Gerenciador de Arquivos
   enviando só o conteúdo de out/. No servidor, trocar `mail_to` do php/config.php.
