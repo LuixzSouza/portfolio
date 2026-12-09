@@ -7,7 +7,8 @@ import {
   type ApiProject,
 } from "./project";
 
-const validRow: ApiProject = {
+// Linha de banco sem a migração `extras` (formato antigo, ainda válido).
+const validRow: Omit<ApiProject, "extras"> = {
   id: 1,
   slug: "casa-pronta",
   nome: "Casa Pronta",
@@ -109,5 +110,28 @@ describe("projectInputSchema", () => {
   it("rejeita URL inválida", () => {
     const bad = { ...validInput, links: { github: "nao-e-url" } };
     expect(projectInputSchema.safeParse(bad).success).toBe(false);
+  });
+});
+
+describe("conteúdo do case (coluna extras)", () => {
+  it("banco antigo (sem extras) → campos do case ausentes", () => {
+    const p = apiProjectToProject(apiProjectSchema.parse(validRow));
+    expect(p.resumo).toBeUndefined();
+    expect(p.desafios).toBeUndefined();
+  });
+
+  it("mapeia resumo e listas; lista vazia vira undefined (estático prevalece)", () => {
+    const row = apiProjectSchema.parse({
+      ...validRow,
+      extras: {
+        resumo: { pt: "Resumo", en: "Summary" },
+        desafios: { pt: ["d1"], en: ["c1"] },
+        objetivos: { pt: [], en: [] },
+      },
+    });
+    const p = apiProjectToProject(row);
+    expect(p.resumo).toEqual({ pt: "Resumo", en: "Summary" });
+    expect(p.desafios).toEqual({ pt: ["d1"], en: ["c1"] });
+    expect(p.objetivos).toBeUndefined();
   });
 });

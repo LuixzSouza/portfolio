@@ -14,9 +14,9 @@ export const SITE = {
     "Portfólio de Luiz Antônio de Souza — desenvolvedor front-end especializado em criar sites e interfaces modernas, rápidas e responsivas com Next.js, React e TypeScript.",
   locale: "pt_BR",
   altLocale: "en_US",
-  ogImage: "/MetaTag.webp",
+  ogImage: "/og/default.jpg",
   ogImageAlt: "Luiz Antônio de Souza — Desenvolvedor Front-End",
-  email: "ola@luixzsouza.com.br",
+  email: "luiz.antoniodesouza004@gmail.com",
   social: {
     github: "https://github.com/LuixzSouza",
     linkedin: "https://www.linkedin.com/in/luiz-antonio-souza-5000a226b/",
@@ -84,7 +84,8 @@ export function pageMetadata({
     : undefined;
 
   return {
-    title,
+    // Título que já cita o nome não passa pelo template "%s | Nome" (evita "… | Luiz Souza | Luiz Souza").
+    title: title.includes(SITE.name) ? { absolute: title } : title,
     description,
     alternates: { canonical, languages },
     openGraph: {

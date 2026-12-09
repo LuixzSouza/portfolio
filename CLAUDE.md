@@ -11,7 +11,7 @@ Recriação do portfólio pessoal de **Luiz Antônio de Souza** (dev Front-End).
 - GitHub: https://github.com/LuixzSouza
 - LinkedIn: https://www.linkedin.com/in/luiz-antonio-souza-5000a226b/
 - CodeWars: https://www.codewars.com/users/LuixzSouza
-- E-mail de contato: ola@luixzsouza.com.br ou luiz.antoniodesouza004@gmail.com
+- E-mail de contato: luiz.antoniodesouza004@gmail.com (ola@luixzsouza.com.br foi aposentado)
 
 > Idioma de trabalho: **responder em português (PT-BR)**. Termos técnicos em inglês são bem-vindos.
 
@@ -69,7 +69,13 @@ npm run clean   # apaga .next, .next-dev e out (reset quando algo corromper)
 npm run test       # Vitest em watch
 npm run test:run   # Vitest uma vez (CI)
 npm run test:types # type-check só dos testes (tsconfig.vitest.json)
+npm run gen:seed   # regenera src/php/sql/seed.sql a partir de src/data/*
+npm run gen:og     # imagens OG 1200×630 (public/og/) — após trocar imagem de case/serviço
+npm run gen:icons  # ícones PNG PWA/iOS (public/icons/app/)
 ```
+
+> Banco já em produção: mudanças de schema vão como arquivos em `src/php/sql/migrations/`
+> (rodar uma vez no phpMyAdmin); o PHP deve detectar a coluna nova e funcionar sem ela.
 
 > **Testes/validação**: Vitest + Testing Library; tipos e validação de dados com **Zod**
 > (schemas em `src/lib/schemas/` são a fonte de verdade — `z.infer` gera os tipos e os
@@ -217,9 +223,10 @@ public/                # imagens, backgrounds, ícones
     export estático não faz fetch em build. Só os componentes client refrescam.
     - A seção "O que eu faço" (Services/ServicesInteractive) é curada/tradução
     própria de propósito — não vem do banco.
-    - FeaturedWork (Home) mostra um subconjunto ALEATÓRIO de @/data/projects (só os
-    com verProjeto) — random no cliente após mount (SSR mostra os 4 primeiros p/ não
-    quebrar hidratação).
+    - FeaturedWork (Home) mostra os projetos CURADOS (destaque:true, só os com
+    verProjeto) SEMPRE primeiro; as vagas restantes (COUNT=4) são preenchidas
+    aleatoriamente no cliente após mount p/ dar variedade (SSR mostra destaques +
+    início do resto p/ não quebrar hidratação).
   - [x] Trabalhos com cursor + screenshot ao vivo + GitHub:
     - WorkCursor.tsx: disco "Visualizar" (blur, translúcido) que segue o cursor sobre
     os cards (desktop/lg; no toque fica o badge central). Reaproveita o padrão de
@@ -298,3 +305,54 @@ public/                # imagens, backgrounds, ícones
   (conteúdo da nova página sobe/aparece) e indicador ativo no header que desliza
   lateralmente (motion layoutId). Marca compartilhada em components/layout/BrandMark.
   SiteHeader fecha o menu mobile no change de pathname (a navegação é interceptada).
+  - [x] (2026-10-21) /services no menu (header + footer); modularização: admin/managers/,
+  admin/EntityManager/ e sections/ProjectDetail/ viraram pastas com barrel.
+  - [x] Imagens de TODOS os projetos: prints reais com Playwright em public/mockup
+  (sites no ar, projetos locais rodando em dev, app Expo em viewport mobile, repos no
+  GitHub) + galerias com legendas PT/EN. Única sem galeria: "SI - Faculdade" (sem site/repo).
+  - [x] E-mail de contato → luiz.antoniodesouza004@gmail.com; CV 2026 (base da Área de
+  Trabalho) em public/cv + versão EN traduzida (1 página).
+  - [x] Segurança: next 15.5.28, sharp 0.35.5, overrides (postcss/nanoid/source-map-js) →
+  `npm audit --omit=dev` = 0. Restam vulns só em ferramentas de dev (vite/vitest): o
+  `npm install` delas esbarra num bug do npm 11 (edgesOut em #loadPeerSet).
+  - [x] i18n: descrições do menu mobile, rótulos abrir/fechar menu e CTAs inline foram
+  para o dicionário (13 idiomas). ContactMascot sem d="undefined" (initial={false}).
+  - [x] (2026-10-22) Polimento: mascote do contato (balão único sem redigitar; validação ≠
+  falha de envio; blur adiado), honeypot + rate limit + limites no sendEmail.php; Serviços
+  completos (destaques, stack, projetos reais, FAQ — campos só no estático, mesclados em
+  useServices); cases Turn.io e Estética Ana Clara + "Próximo case"; datas de projetos só ano;
+  metadata/breadcrumbs localizados (content/pageMeta.ts, nav.home); sitemap sem duplicar
+  case×project; skills com TypeScript/Tailwind/Postgres/Prisma/Supabase/testes; ícones PNG
+  PWA/iOS (scripts/generate-icons.mjs). ⚠️ Banco de produção ainda tem a copy antiga →
+  reimportar seed.sql (services, skills, about) ou editar pelo painel.
+  Depois: filtros de /work na URL (?tech=&source=&q=) + chips da stack dos serviços linkando;
+  contato só confirma com JSON do PHP; a11y via axe (Reveal as="li", contraste, galeria
+  focável) → 0 violações fora do Sobre (iframes do Drive / texto de scroll). Bundle:
+  services/[slug], work/case/[slug] e home (MainSection → FeaturedWork/StackShowcase) recebem
+  projetos resolvidos no servidor (−32 kB cada; home 293→261 kB). OG em JPG 1200×630 gerado
+  por scripts/generate-og.mts (public/og/; rodar de novo ao trocar imagem de case/serviço) —
+  não importar @/data/projects em componente client sem necessidade.
+  - [x] Serviços: destaques/stack/projetos/FAQ editáveis no painel (coluna JSON `extras`;
+  services.php detecta se a coluna existe; useServices usa o banco quando preenchido, senão o
+  estático). ⚠️ Produção: rodar src/php/sql/migrations/2026-10-22-services-extras.sql uma vez.
+  - [x] Projetos: conteúdo do case (resumo, solução, objetivos, desafios, aprendizados) editável
+  no painel (coluna JSON `extras`; editor abre preenchido com o estático; bloco vazio → estático
+  prevalece). API sobreposta ao local via enrichFromLocal (lib/mergeProjects) em WorkGrid,
+  ProjectDetail e CaseStudy — corrige perda de objetivos/desafios e do link do case quando a API
+  responde. Galeria segue só no código. ⚠️ Produção: rodar
+  src/php/sql/migrations/2026-10-22-projects-extras.sql uma vez.
+  - [x] (2026-10-23) Login do admin com anti força bruta (5 falhas/15 min por IP → 429 +
+  Retry-After, em auth.php) e CI no GitHub Actions (.github/workflows/ci.yml: lint, tsc,
+  test:types, test:run, build, php -l). ⚠️ auth.php exige reupload do php/ no servidor.
+  - [x] (2026-10-23) Layout: home enxuta (Hero → Serviços → Trabalhos → Stack → Depoimentos);
+  Trajetória e Skills foram para /about (eram 3 blocos de "tecnologias" seguidos na home).
+  Cards de projeto em 3:2 (prints são 16:10/4:3 — 4:3 cortava as laterais). Capa do Silver
+  Ocean refeita sem banner de cookies/chat. Ícones pesados (netlify/React/next…) → WebP 128px.
+  Sitemap com x-default; robots bloqueia /admin, /php/, /*/styleguide.
+  - [x] (2026-10-24) LanguageToggle compacto (globo + código "PT"; emoji de bandeira não
+  renderiza no Windows); dica "Passe o mouse" do Hero oculta em touch; filtros de /work
+  unificam grafias (TECH_ALIASES em WorkGrid: Tailwind→Tailwind CSS etc.); Footer sem CTA
+  na própria /contact e sem link público de Styleguide.
+  - [ ] Publicar na Hostinger: o deploy do plugin Hostinger APAGA public_html inteiro
+  (perderia php/config.php e uploads do admin) → preferir FTP/Gerenciador de Arquivos
+  enviando só o conteúdo de out/. No servidor, trocar `mail_to` do php/config.php.

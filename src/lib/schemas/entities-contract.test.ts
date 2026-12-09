@@ -152,6 +152,31 @@ describe("contrato — serviços", () => {
     expect(s.includes[0]).toEqual({ pt: "Design", en: "Design" });
     expect(s.tags).toEqual(["SEO"]);
   });
+
+  it("banco sem a migração (sem extras) → blocos editoriais vazios", () => {
+    const parsed = servicesListResponseSchema.parse({ services: [row] }).services[0];
+    const s = apiServiceToService(parsed);
+    expect(s.highlights).toEqual([]);
+    expect(s.stack).toEqual([]);
+    expect(s.projects).toEqual([]);
+    expect(s.faq).toEqual([]);
+  });
+
+  it("mapeia os blocos editoriais da coluna extras", () => {
+    const withExtras = {
+      ...row,
+      highlights: [{ value: { pt: "Offline", en: "Offline" }, label: { pt: "PWA", en: "PWA" } }],
+      stack: [{ label: { pt: "Dados", en: "Data" }, items: ["Prisma"] }],
+      projects: ["sistema-up"],
+      faq: [{ q: { pt: "P?", en: "Q?" }, a: { pt: "R", en: "A" } }],
+    };
+    const parsed = servicesListResponseSchema.parse({ services: [withExtras] }).services[0];
+    const s = apiServiceToService(parsed);
+    expect(s.highlights[0].value).toEqual({ pt: "Offline", en: "Offline" });
+    expect(s.stack[0].items).toEqual(["Prisma"]);
+    expect(s.projects).toEqual(["sistema-up"]);
+    expect(s.faq[0].q).toEqual({ pt: "P?", en: "Q?" });
+  });
 });
 
 describe("contrato — content (textos de seção)", () => {

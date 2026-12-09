@@ -2,7 +2,20 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { Cloud, Component, GitBranch, PenTool, type LucideIcon } from "lucide-react";
+import {
+  Cloud,
+  Component,
+  Database,
+  FileCode2,
+  FlaskConical,
+  GitBranch,
+  PenTool,
+  Sparkles,
+  Triangle,
+  Wind,
+  Workflow,
+  type LucideIcon,
+} from "lucide-react";
 import { Container } from "@/components/ds/Container";
 import { Section } from "@/components/ds/Section";
 import { Heading } from "@/components/ds/Heading";
@@ -13,7 +26,8 @@ import { skillGroups, type SkillGroup } from "@/data/skills";
 import { useSkillGroups } from "@/hooks/useSkillGroups";
 import { useTranslations } from "@/content/useTranslations";
 import { useLanguage } from "@/components/ds/LanguageProvider";
-import { pickText } from "@/lib/i18n";
+import { pickText, type LocalizedText } from "@/lib/i18n";
+import type { Lang } from "@/lib/locales";
 
 const LEVELS = 5;
 // Curva elástica super suave para os hovers
@@ -24,21 +38,21 @@ const SKILL_LOGOS: Record<string, string> = {
   HTML5: "/icons/html5.svg",
   CSS3: "/icons/CSS3.svg",
   JavaScript: "/icons/JavaScript.svg",
-  React: "/icons/React.svg",
-  "Next.js": "/icons/next.svg",
+  React: "/icons/React.webp",
+  "Next.js": "/icons/next.webp",
   Sass: "/icons/Sass.svg",
   "Styled Components": "/icons/styled-components.svg",
   Bootstrap: "/icons/bootstrap.svg",
   "Node.js": "/icons/Node.svg",
   PHP: "/icons/PHP.svg",
-  MySQL: "/icons/mysql.svg",
+  MySQL: "/icons/mysql.webp",
   Java: "/icons/java.svg",
   Python: "/icons/python.svg",
   C: "/icons/C.svg",
   Figma: "/icons/Figma.svg",
-  "VS Code": "/icons/vsCode.svg",
+  "VS Code": "/icons/vsCode.webp",
   Linux: "/icons/Linux.svg",
-  Netlify: "/icons/netlify.svg",
+  Netlify: "/icons/netlify.webp",
   WordPress: "/icons/wordpress.svg",
 };
 
@@ -48,6 +62,16 @@ const SKILL_ICONS: Record<string, LucideIcon> = {
   AWS: Cloud,
   "UI/UX": PenTool,
   Prototipação: Component,
+  TypeScript: FileCode2,
+  "Tailwind CSS": Wind,
+  "Framer Motion": Sparkles,
+  PostgreSQL: Database,
+  Prisma: Database,
+  Supabase: Database,
+  "GitHub Actions": Workflow,
+  Vitest: FlaskConical,
+  Playwright: FlaskConical,
+  Vercel: Triangle,
 };
 
 /** Chip branco com o logo da tecnologia (ou ícone fallback). */
@@ -67,9 +91,12 @@ function SkillIcon({ name }: { name: string }) {
   );
 }
 
-function Level({ value }: { value: number }) {
+const LEVEL_LABEL: LocalizedText = { pt: "Proficiência {v} de {max}", en: "Proficiency {v} of {max}" };
+
+function Level({ value, lang }: { value: number; lang: Lang }) {
+  const label = pickText(LEVEL_LABEL, lang).replace("{v}", String(value)).replace("{max}", String(LEVELS));
   return (
-    <span role="img" className="flex items-center gap-1.5" aria-label={`Proficiência ${value} de ${LEVELS}`}>
+    <span role="img" className="flex items-center gap-1.5" aria-label={label}>
       {Array.from({ length: LEVELS }).map((_, i) => {
         const isFilled = i < value;
         return (
@@ -147,7 +174,7 @@ export function Skills({ groups: initial = skillGroups }: { groups?: SkillGroup[
                           {skill.name}
                         </span>
                       </span>
-                      <Level value={skill.level} />
+                      <Level value={skill.level} lang={lang} />
                     </li>
                   ))}
                 </ul>

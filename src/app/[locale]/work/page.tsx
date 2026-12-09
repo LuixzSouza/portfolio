@@ -1,3 +1,5 @@
+import { getPageMeta } from "@/content/pageMeta";
+import { getDictionary } from "@/content/dictionaries";
 import type { Metadata } from "next";
 import { WorkGrid } from "@/components/sections/WorkGrid"
 import { SectionFooter } from "@/components/sections/Footer";
@@ -11,15 +13,11 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
+  const lang = locale as Lang;
   return pageMetadata({
-    title: "Projetos Desenvolvidos por Luiz Souza | Desenvolvedor Front-End",
-    description:
-      "Confira os projetos web desenvolvidos por Luiz Antônio de Souza, utilizando tecnologias modernas e eficientes para solucionar problemas do mundo digital.",
+    ...getPageMeta("work", lang),
     path: "/work",
-    locale: locale as Lang,
-    ogTitle: "Projetos de Luiz Souza | Front-End Developer",
-    ogDescription:
-      "Conheça os projetos criados por Luiz Souza e veja como ele pode ajudar seu negócio com soluções digitais eficientes.",
+    locale: lang,
   });
 }
 
@@ -31,7 +29,7 @@ export default async function Work({
     const { locale } = await params;
     return (
         <>
-            <Breadcrumbs items={[{ name: "Trabalhos", path: "/work" }]} locale={locale as Lang} />
+            <Breadcrumbs items={[{ name: getDictionary(locale as Lang).nav.work, path: "/work" }]} locale={locale as Lang} />
             <main id="conteudo">
                 <WorkGrid/>
             </main>

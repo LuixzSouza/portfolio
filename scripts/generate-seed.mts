@@ -165,8 +165,15 @@ services.forEach((sv, i) => {
     desc: { pt: pt(step.desc), en: en(step.desc) },
   }));
   const includes = sv.includes.map((it) => ({ pt: pt(it), en: en(it) }));
+  const bi = (v: Parameters<typeof pt>[0]) => ({ pt: pt(v), en: en(v) });
+  const extras = {
+    highlights: (sv.highlights ?? []).map((h) => ({ value: bi(h.value), label: bi(h.label) })),
+    stack: (sv.stack ?? []).map((g) => ({ label: bi(g.label), items: g.items })),
+    projects: sv.projects ?? [],
+    faq: (sv.faq ?? []).map((f) => ({ q: bi(f.q), a: bi(f.a) })),
+  };
   out.push(
-    "INSERT INTO services (slug, n, image, accent, title_pt, title_en, tagline_pt, tagline_en, intro_pt, intro_en, forwho_pt, forwho_en, process, includes, tags, meta_title_pt, meta_title_en, meta_description_pt, meta_description_en, ordem, publicado) VALUES (" +
+    "INSERT INTO services (slug, n, image, accent, title_pt, title_en, tagline_pt, tagline_en, intro_pt, intro_en, forwho_pt, forwho_en, process, includes, tags, extras, meta_title_pt, meta_title_en, meta_description_pt, meta_description_en, ordem, publicado) VALUES (" +
       [
         s(sv.slug),
         s(sv.n),
@@ -183,6 +190,7 @@ services.forEach((sv, i) => {
         j(process),
         j(includes),
         j(sv.tags),
+        j(extras),
         s(pt(sv.metaTitle)),
         s(en(sv.metaTitle)),
         s(pt(sv.metaDescription)),

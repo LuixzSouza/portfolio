@@ -43,7 +43,7 @@ export function CertificateDetail({ slug }: { slug: string }) {
     );
   }
 
-  const { course, issuer, date, file, image, description, skills } = cert;
+  const { course, issuer, date, file, image, description, skills, credentialUrl } = cert;
   const others = items.filter((c) => slugify(c.course) !== slug);
 
   return (
@@ -119,10 +119,15 @@ export function CertificateDetail({ slug }: { slug: string }) {
               </ul>
             </div>
 
-            <div className="mt-2">
+            <div className="mt-2 flex flex-wrap gap-3">
               <ArrowButton href={file} target="_blank" rel="noopener noreferrer" variant="solid">
                 {t.certificateDetail.viewPdf}
               </ArrowButton>
+              {credentialUrl && (
+                <ArrowButton href={credentialUrl} target="_blank" rel="noopener noreferrer">
+                  {t.certificateDetail.verify}
+                </ArrowButton>
+              )}
             </div>
           </div>
         </div>

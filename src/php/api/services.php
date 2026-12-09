@@ -18,8 +18,19 @@ function service_json(?string $v): array
     return $v !== null ? (json_decode($v, true) ?: []) : [];
 }
 
+/** A coluna `extras` existe? (banco antigo sem a migração continua funcionando.) */
+function services_has_extras(): bool
+{
+    static $has = null;
+    if ($has === null) {
+        $has = (bool)db()->query("SHOW COLUMNS FROM services LIKE 'extras'")->fetch();
+    }
+    return $has;
+}
+
 function service_row_to_api(array $r): array
 {
+    $extras = array_key_exists('extras', $r) ? service_json($r['extras']) : [];
     return [
         'id' => (int)$r['id'],
         'slug' => $r['slug'],
@@ -37,6 +48,10 @@ function service_row_to_api(array $r): array
         'process' => service_json($r['process']),
         'includes' => service_json($r['includes']),
         'tags' => service_json($r['tags']),
+        'highlights' => $extras['highlights'] ?? [],
+        'stack' => $extras['stack'] ?? [],
+        'projects' => $extras['projects'] ?? [],
+        'faq' => $extras['faq'] ?? [],
         'meta_title_pt' => $r['meta_title_pt'],
         'meta_title_en' => $r['meta_title_en'],
         'meta_description_pt' => $r['meta_description_pt'],
@@ -97,6 +112,40 @@ function normalize_includes($raw): array
     return $out;
 }
 
+/** Normaliza os blocos editoriais num único JSON (coluna `extras`). */
+function normalize_extras(array $b): string
+{
+    $highlights = [];
+    foreach ((array)($b['highlights'] ?? []) as $h) {
+        $value = bilingual_or_null($h['value'] ?? null);
+        $label = bilingual_or_null($h['label'] ?? null);
+        if ($value !== null || $label !== null) {
+            $highlights[] = ['value' => $value ?? ['pt' => '', 'en' => ''], 'label' => $label ?? ['pt' => '', 'en' => '']];
+        }
+    }
+    $stack = [];
+    foreach ((array)($b['stack'] ?? []) as $g) {
+        $label = bilingual_or_null($g['label'] ?? null);
+        $items = array_values(array_filter(array_map(fn($i) => trim((string)$i), (array)($g['items'] ?? [])), fn($i) => $i !== ''));
+        if ($label !== null || $items) {
+            $stack[] = ['label' => $label ?? ['pt' => '', 'en' => ''], 'items' => $items];
+        }
+    }
+    $projects = array_values(array_filter(array_map(fn($i) => trim((string)$i), (array)($b['projects'] ?? [])), fn($i) => $i !== ''));
+    $faq = [];
+    foreach ((array)($b['faq'] ?? []) as $f) {
+        $q = bilingual_or_null($f['q'] ?? null);
+        $a = bilingual_or_null($f['a'] ?? null);
+        if ($q !== null && $a !== null) {
+            $faq[] = ['q' => $q, 'a' => $a];
+        }
+    }
+    return json_encode(
+        ['highlights' => $highlights, 'stack' => $stack, 'projects' => $projects, 'faq' => $faq],
+        JSON_UNESCAPED_UNICODE
+    );
+}
+
 function read_service_payload(): array
 {
     $b = read_json_body();
@@ -130,6 +179,7 @@ function read_service_payload(): array
         'process' => json_encode(normalize_process($b['process'] ?? []), JSON_UNESCAPED_UNICODE),
         'includes' => json_encode(normalize_includes($b['includes'] ?? []), JSON_UNESCAPED_UNICODE),
         'tags' => json_strings($b['tags'] ?? []),
+        'extras' => normalize_extras($b),
         'meta_title_pt' => str_or_null($metaTitle['pt'] ?? ''),
         'meta_title_en' => str_or_null($metaTitle['en'] ?? ''),
         'meta_description_pt' => str_or_null($metaDesc['pt'] ?? ''),
@@ -195,7 +245,11 @@ if ($action === 'create') {
         $p['forwho_pt'], $p['forwho_en'], $p['process'], $p['includes'], $p['tags'],
         $p['meta_title_pt'], $p['meta_title_en'], $p['meta_description_pt'], $p['meta_description_en'], $p['publicado'],
     ]);
-    send_json(201, ['service' => fetch_service_by_id((int)db()->lastInsertId())]);
+    $newId = (int)db()->lastInsertId();
+    if (services_has_extras()) {
+        db()->prepare('UPDATE services SET extras = ? WHERE id = ?')->execute([$p['extras'], $newId]);
+    }
+    send_json(201, ['service' => fetch_service_by_id($newId)]);
 }
 
 if ($action === 'update') {
@@ -219,6 +273,9 @@ if ($action === 'update') {
         $p['intro_pt'], $p['intro_en'], $p['forwho_pt'], $p['forwho_en'], $p['process'], $p['includes'], $p['tags'],
         $p['meta_title_pt'], $p['meta_title_en'], $p['meta_description_pt'], $p['meta_description_en'], $p['publicado'], $id,
     ]);
+    if (services_has_extras()) {
+        db()->prepare('UPDATE services SET extras = ? WHERE id = ?')->execute([$p['extras'], $id]);
+    }
     send_json(200, ['service' => fetch_service_by_id($id)]);
 }
 

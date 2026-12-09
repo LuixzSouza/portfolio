@@ -5,6 +5,11 @@ import type { LocalizedText } from "@/lib/i18n";
 /** Passo do processo, já bilíngue no JSON da coluna `process`. */
 const apiServiceStepSchema = z.object({ title: bilingual, desc: bilingual });
 
+/** Blocos editoriais (coluna `extras`). Opcionais: banco sem a migração não os envia. */
+const apiHighlightSchema = z.object({ value: bilingual, label: bilingual });
+const apiStackGroupSchema = z.object({ label: bilingual, items: z.array(z.string()) });
+const apiFaqSchema = z.object({ q: bilingual, a: bilingual });
+
 /** Linha crua de services.php → service_row_to_api. */
 export const apiServiceSchema = z.object({
   id: z.number().int(),
@@ -23,6 +28,10 @@ export const apiServiceSchema = z.object({
   process: z.array(apiServiceStepSchema),
   includes: z.array(bilingual),
   tags: z.array(z.string()),
+  highlights: z.array(apiHighlightSchema).optional().default([]),
+  stack: z.array(apiStackGroupSchema).optional().default([]),
+  projects: z.array(z.string()).optional().default([]),
+  faq: z.array(apiFaqSchema).optional().default([]),
   meta_title_pt: z.string().nullable(),
   meta_title_en: z.string().nullable(),
   meta_description_pt: z.string().nullable(),
@@ -54,6 +63,11 @@ export interface Service {
   process: ServiceStep[];
   includes: LocalizedText[];
   tags: string[];
+  highlights: { value: LocalizedText; label: LocalizedText }[];
+  stack: { label: LocalizedText; items: string[] }[];
+  /** IDs de projetos (src/data/projects) que comprovam o serviço. */
+  projects: string[];
+  faq: { q: LocalizedText; a: LocalizedText }[];
   metaTitle: LocalizedText;
   metaDescription: LocalizedText;
   ordem: number;
@@ -65,7 +79,10 @@ function loc(pt: string | null, en: string | null): LocalizedText {
   return { pt: pt ?? "", en: en ?? "" };
 }
 
-export function apiServiceToService(row: ApiService): Service {
+/** Aceita a linha já validada ou crua (sem `extras`, de banco sem a migração). */
+export function apiServiceToService(
+  row: Omit<ApiService, "highlights" | "stack" | "projects" | "faq"> & Partial<ApiService>,
+): Service {
   return {
     id: row.id,
     slug: row.slug,
@@ -79,6 +96,10 @@ export function apiServiceToService(row: ApiService): Service {
     process: row.process,
     includes: row.includes,
     tags: row.tags,
+    highlights: row.highlights ?? [],
+    stack: row.stack ?? [],
+    projects: row.projects ?? [],
+    faq: row.faq ?? [],
     metaTitle: loc(row.meta_title_pt, row.meta_title_en),
     metaDescription: loc(row.meta_description_pt, row.meta_description_en),
     ordem: row.ordem,
@@ -98,6 +119,10 @@ export const serviceInputSchema = z.object({
   process: z.array(z.object({ title: bilingual, desc: bilingual })),
   includes: z.array(bilingual),
   tags: z.array(z.string().min(1)),
+  highlights: z.array(z.object({ value: bilingual, label: bilingual })).optional(),
+  stack: z.array(z.object({ label: bilingual, items: z.array(z.string()) })).optional(),
+  projects: z.array(z.string()).optional(),
+  faq: z.array(z.object({ q: bilingual, a: bilingual })).optional(),
   metaTitle: bilingual.optional(),
   metaDescription: bilingual.optional(),
   publicado: z.boolean(),

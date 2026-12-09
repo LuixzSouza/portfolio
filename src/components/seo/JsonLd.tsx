@@ -1,5 +1,6 @@
 import { SITE, localizedPath } from "@/lib/seo";
 import type { Lang } from "@/lib/locales";
+import { getDictionary } from "@/content/dictionaries";
 
 /** Injeta um bloco de dados estruturados (schema.org) na página. */
 export function JsonLd({ data }: { data: object }) {
@@ -21,7 +22,7 @@ interface Crumb {
  * informado, cada `item` recebe o prefixo de idioma (ex.: /en/work).
  */
 export function Breadcrumbs({ items, locale }: { items: Crumb[]; locale?: Lang }) {
-  const all: Crumb[] = [{ name: "Início", path: "/" }, ...items];
+  const all: Crumb[] = [{ name: getDictionary(locale ?? "pt").nav.home, path: "/" }, ...items];
   const itemUrl = (path: string) =>
     locale
       ? `${SITE.url}${localizedPath(path, locale)}`

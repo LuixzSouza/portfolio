@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { bilingual, localizedTextSchema, optionalUrl, pickLocalized } from "./shared";
-import type { LocalizedText } from "@/lib/i18n";
+import type { LocalizedList, LocalizedText } from "@/lib/i18n";
 
 export { localizedTextSchema };
 
@@ -9,6 +9,21 @@ export { localizedTextSchema };
  * fazer o cast dos tipos: `tecnologias` via json_decode, `publicado` em boolean,
  * inteiros em number. Este schema valida a resposta antes de usá-la no front.
  */
+/** Lista bilíngue {pt:[], en:[]} (parágrafos/itens do case). */
+const bilingualList = z.object({ pt: z.array(z.string()), en: z.array(z.string()) });
+
+/** Conteúdo do case (coluna `extras`). Opcional: banco sem a migração não envia. */
+const apiProjectExtrasSchema = z
+  .object({
+    resumo: bilingual.partial().optional(),
+    conteudo: bilingualList.optional(),
+    objetivos: bilingualList.optional(),
+    desafios: bilingualList.optional(),
+    aprendizados: bilingualList.optional(),
+  })
+  .optional()
+  .default({});
+
 export const apiProjectSchema = z.object({
   id: z.number().int(),
   slug: z.string().min(1),
@@ -22,6 +37,7 @@ export const apiProjectSchema = z.object({
   descricao_en: z.string().nullable(),
   data_pt: z.string().nullable(),
   data_en: z.string().nullable(),
+  extras: apiProjectExtrasSchema,
   ordem: z.number().int(),
   publicado: z.boolean(),
 });
@@ -49,12 +65,37 @@ export interface Project {
   links: ProjectLinks;
   descricao?: LocalizedText;
   data?: LocalizedText;
+  /** Conteúdo do case vindo do banco — ausente quando vazio (o estático prevalece). */
+  resumo?: LocalizedText;
+  conteudo?: LocalizedList;
+  objetivos?: LocalizedList;
+  desafios?: LocalizedList;
+  aprendizados?: LocalizedList;
   ordem: number;
   publicado: boolean;
 }
 
+/** Lista bilíngue → LocalizedList, ou undefined se ambos os idiomas vazios. */
+function listOrUndefined(v?: { pt: string[]; en: string[] }): LocalizedList | undefined {
+  if (!v || (v.pt.length === 0 && v.en.length === 0)) return undefined;
+  return { pt: v.pt, en: v.en };
+}
+
+/** Bloco editável do case no painel (resumo + listas, um item por linha). */
+export interface ProjectCaseInput {
+  resumo?: { pt: string; en: string };
+  conteudo?: { pt: string[]; en: string[] };
+  objetivos?: { pt: string[]; en: string[] };
+  desafios?: { pt: string[]; en: string[] };
+  aprendizados?: { pt: string[]; en: string[] };
+}
+
 /** Converte a linha da API no modelo de domínio usado pela UI. */
-export function apiProjectToProject(row: ApiProject): Project {
+/** Aceita a linha validada ou crua sem `extras` (banco sem a migração). */
+export function apiProjectToProject(
+  row: Omit<ApiProject, "extras"> & { extras?: ApiProject["extras"] },
+): Project {
+  const ex = row.extras ?? {};
   return {
     id: row.id,
     slug: row.slug,
@@ -68,6 +109,11 @@ export function apiProjectToProject(row: ApiProject): Project {
     },
     descricao: pickLocalized(row.descricao_pt, row.descricao_en),
     data: pickLocalized(row.data_pt, row.data_en),
+    resumo: pickLocalized(ex.resumo?.pt || null, ex.resumo?.en || null),
+    conteudo: listOrUndefined(ex.conteudo),
+    objetivos: listOrUndefined(ex.objetivos),
+    desafios: listOrUndefined(ex.desafios),
+    aprendizados: listOrUndefined(ex.aprendizados),
     ordem: row.ordem,
     publicado: row.publicado,
   };
@@ -85,6 +131,11 @@ export const projectInputSchema = z.object({
   }),
   descricao: bilingual.optional(),
   data: bilingual.optional(),
+  resumo: bilingual.optional(),
+  conteudo: bilingualList.optional(),
+  objetivos: bilingualList.optional(),
+  desafios: bilingualList.optional(),
+  aprendizados: bilingualList.optional(),
   publicado: z.boolean(),
 });
 export type ProjectInput = z.infer<typeof projectInputSchema>;

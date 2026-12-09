@@ -1,3 +1,5 @@
+import { getPageMeta } from "@/content/pageMeta";
+import { getDictionary } from "@/content/dictionaries";
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/sections/ContactForm"
 import { SectionFooter } from "@/components/sections/Footer"
@@ -11,15 +13,11 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
+  const lang = locale as Lang;
   return pageMetadata({
-    title: "Entre em Contato com Luiz Souza | Desenvolvedor Front-End",
-    description:
-      "Fale com Luiz Antônio de Souza para contratação, serviços ou parcerias. Especialista em desenvolvimento web e soluções digitais modernas.",
+    ...getPageMeta("contact", lang),
     path: "/contact",
-    locale: locale as Lang,
-    ogTitle: "Contato com Luiz Souza | Desenvolvedor Front-End",
-    ogDescription:
-      "Entre em contato com Luiz Souza para discutir projetos ou parcerias na área de desenvolvimento web.",
+    locale: lang,
   });
 }
 
@@ -31,7 +29,7 @@ export default async function Contact({
   const { locale } = await params;
   return (
     <>
-      <Breadcrumbs items={[{ name: "Contato", path: "/contact" }]} locale={locale as Lang} />
+      <Breadcrumbs items={[{ name: getDictionary(locale as Lang).nav.contact, path: "/contact" }]} locale={locale as Lang} />
       <main id="conteudo">
         <ContactForm/>
       </main>

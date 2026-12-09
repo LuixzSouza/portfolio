@@ -13,23 +13,34 @@ import { Text } from "@/components/ds/Text";
 import { Eyebrow } from "@/components/ds/Eyebrow";
 import { Reveal } from "@/components/ds/Reveal";
 import { ArrowButton } from "@/components/ds/ArrowButton";
-import { projetos, type Projeto } from "@/data/projects";
+import type { Projeto } from "@/data/projects";
 import { shuffle } from "@/lib/shuffle";
 import { screenshotUrl } from "@/lib/screenshot";
 import { useTranslations } from "@/content/useTranslations";
+import { useLocalizedHref } from "@/lib/useLocale";
+import { slugify } from "@/lib/slug";
 
-// Só projetos com site no ar entram nos destaques (o hover mostra o site real).
-const POOL = projetos.filter((p) => p.links.verProjeto);
-const COUNT = 4;
+/** Campos que o card usa — a lista chega pronta do servidor (MainSection). */
+export type FeaturedProject = Pick<Projeto, "nome" | "imagem" | "destaque" | "tecnologias"> & {
+  links: { verProjeto?: string };
+};
 
-export function FeaturedWork() {
+const COUNT = 6;
+// Projetos curados (destaque) vêm SEMPRE primeiro — o recrutador vê o melhor
+// trabalho, não um sorteio que pode trazer um projeto fraco. As vagas restantes
+// (se houver) são preenchidas aleatoriamente, para dar variedade.
+export function FeaturedWork({ pool }: { pool: FeaturedProject[] }) {
+  const PINNED = pool.filter((p) => p.destaque);
+  const REST = pool.filter((p) => !p.destaque);
   const t = useTranslations();
+  const loc = useLocalizedHref();
   const { x, y, follow } = useCursorFollow();
   const [hovering, setHovering] = useState(false);
-  // Random só no cliente (evita mismatch de hidratação): o SSR mostra os 4 primeiros.
-  const [items, setItems] = useState<Projeto[]>(() => POOL.slice(0, COUNT));
+  // Random só no cliente (evita mismatch de hidratação): o SSR mostra destaques + início do resto.
+  const [items, setItems] = useState<FeaturedProject[]>(() => [...PINNED, ...REST].slice(0, COUNT));
   useEffect(() => {
-    setItems(shuffle(POOL).slice(0, COUNT));
+    setItems([...PINNED, ...shuffle(REST)].slice(0, COUNT));
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- sorteio só no mount
   }, []);
 
   return (
@@ -51,9 +62,9 @@ export function FeaturedWork() {
           {items.map((p, i) => (
             <Reveal key={p.nome} delay={i * 0.1}>
               <motion.a
-                href={p.links.verProjeto}
-                target="_blank"
-                rel="noopener noreferrer"
+                {...(p.links.verProjeto
+                  ? { href: p.links.verProjeto, target: "_blank", rel: "noopener noreferrer" }
+                  : { href: loc(`/project?id=${slugify(p.nome)}`) })}
                 onMouseEnter={() => setHovering(true)}
                 onMouseLeave={() => setHovering(false)}
                 className="group block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/40 focus-visible:ring-offset-4 focus-visible:ring-offset-background"
@@ -62,7 +73,7 @@ export function FeaturedWork() {
                 whileFocus="hover"
                 whileTap={{ scale: 0.98 }}
               >
-                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl border border-foreground/10 bg-surface-2">
+                <div className="relative aspect-[3/2] w-full overflow-hidden rounded-3xl border border-foreground/10 bg-surface-2">
                   <WorkCardMedia
                     image={p.imagem}
                     hoverSrc={p.links.verProjeto ? screenshotUrl(p.links.verProjeto) : undefined}

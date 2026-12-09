@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getPageMeta } from "@/content/pageMeta";
 import { MainSection } from "@/components/sections/MainSection";
 import { SectionFooter } from "@/components/sections/Footer";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -11,15 +12,11 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
+  const lang = locale as Lang;
   return pageMetadata({
-    title: "Luiz Antônio de Souza | Desenvolvedor Front-End | Portfólio",
-    description:
-      "Conheça o portfólio de Luiz Antônio de Souza, desenvolvedor front-end especializado em criar soluções modernas e eficientes para a web com Next.js e React.",
+    ...getPageMeta("home", lang),
     path: "/",
-    locale: locale as Lang,
-    ogTitle: "Luiz Antônio de Souza | Portfólio Profissional",
-    ogDescription:
-      "Explore projetos, habilidades e a trajetória de Luiz Souza no desenvolvimento web.",
+    locale: lang,
   });
 }
 
@@ -43,7 +40,7 @@ export default async function Home({
         alternateName: SITE.name,
         url: SITE.url,
         jobTitle: SITE.jobTitle,
-        image: `${SITE.url}/image/fotoformal.webp`,
+        image: `${SITE.url}/image/foto-perfil-2026-12-rosto.webp`,
         email: `mailto:${SITE.email}`,
         sameAs,
         nationality: "Brazil",

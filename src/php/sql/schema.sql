@@ -26,6 +26,7 @@ CREATE TABLE IF NOT EXISTS projects (
   descricao_en     TEXT         NULL,
   data_pt          VARCHAR(80)  NULL,
   data_en          VARCHAR(80)  NULL,
+  extras            JSON         NULL,     -- case: {resumo, conteudo, objetivos, desafios, aprendizados} (ver migrations/)
   ordem            INT          NOT NULL DEFAULT 0,
   publicado        TINYINT(1)   NOT NULL DEFAULT 1,
   criado_em        TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -123,6 +124,7 @@ CREATE TABLE IF NOT EXISTS services (
   process             JSON         NULL,     -- [{title:{pt,en},desc:{pt,en}}]
   includes            JSON         NULL,     -- [{pt,en}]
   tags                JSON         NULL,     -- ["..."]
+  extras              JSON         NULL,     -- {highlights, stack, projects, faq} (ver migrations/)
   meta_title_pt       VARCHAR(200) NULL,
   meta_title_en       VARCHAR(200) NULL,
   meta_description_pt VARCHAR(300) NULL,

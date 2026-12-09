@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowUpRight, Github, Search, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { WorkCursor } from "@/components/sections/WorkCursor";
@@ -15,6 +15,7 @@ import { Eyebrow } from "@/components/ds/Eyebrow";
 import { Reveal } from "@/components/ds/Reveal";
 import { projetos, type Projeto } from "@/data/projects";
 import { listProjects } from "@/lib/api";
+import { enrichFromLocal, withLocalProjects } from "@/lib/mergeProjects";
 import { useGithubRepos } from "@/hooks/useGithubRepos";
 import { slugify } from "@/lib/slug";
 import { screenshotUrl } from "@/lib/screenshot";
@@ -44,6 +45,27 @@ interface GridItem {
   live: boolean;
 }
 
+// Grafias diferentes da mesma tech (dados curados × tópicos do GitHub) viram um filtro só.
+const TECH_ALIASES: Record<string, string> = {
+  tailwind: "tailwind css",
+  tailwindcss: "tailwind css",
+  "next": "next.js",
+  nextjs: "next.js",
+  node: "node.js",
+  nodejs: "node.js",
+  reactjs: "react",
+  html: "html5",
+  css: "css3",
+  js: "javascript",
+  ts: "typescript",
+  postgres: "postgresql",
+  "styled-components": "styled components",
+};
+const techKey = (tech: string) => {
+  const k = tech.trim().toLowerCase();
+  return TECH_ALIASES[k] ?? k;
+};
+
 export function WorkGrid() {
   const t = useTranslations();
   const { lang } = useLanguage();
@@ -53,7 +75,15 @@ export function WorkGrid() {
   const [query, setQuery] = useState("");
   const [visible, setVisible] = useState(PAGE);
   // Fallback estático (dados de @/data); substituído pela API quando ela responder.
-  const items = useCmsList(listProjects, (data) => data as unknown as Projeto[], projetos);
+  const items = useCmsList(
+    listProjects,
+    (data) =>
+      withLocalProjects(
+        data.map((p) => enrichFromLocal<Projeto>(p as never, projetos)),
+        projetos,
+      ),
+    projetos,
+  );
   const githubRepos = useGithubRepos();
   const { x, y, follow } = useCursorFollow();
   const [hovering, setHovering] = useState(false);
@@ -114,22 +144,28 @@ export function WorkGrid() {
     const meta = new Map<string, { label: string; count: number }>();
     bySource.forEach((c) =>
       c.techs.forEach((tech) => {
-        const k = tech.toLowerCase();
+        const k = techKey(tech);
         const cur = meta.get(k);
-        if (cur) cur.count += 1;
+        if (cur) {
+          cur.count += 1;
+          if (tech.length > cur.label.length) cur.label = tech; // grafia mais completa
+        }
         else meta.set(k, { label: tech, count: 1 });
       }),
     );
-    return [...meta.entries()]
+    const top = [...meta.entries()]
       .sort((a, b) => b[1].count - a[1].count)
-      .slice(0, MAX_FILTERS)
-      .map(([key, v]) => ({ key, label: v.label, count: v.count }));
-  }, [bySource]);
+      .slice(0, MAX_FILTERS);
+    // Tech ativa fora do top (ex.: deep-link ?tech=prisma) continua visível/removível.
+    const active = meta.get(filter);
+    if (filter !== ALL && active && !top.some(([k]) => k === filter)) top.push([filter, active]);
+    return top.map(([key, v]) => ({ key, label: v.label, count: v.count }));
+  }, [bySource, filter]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return bySource.filter((c) => {
-      const matchTech = filter === ALL || c.techs.some((tech) => tech.toLowerCase() === filter);
+      const matchTech = filter === ALL || c.techs.some((tech) => techKey(tech) === filter);
       const matchQuery =
         !q ||
         c.nome.toLowerCase().includes(q) ||
@@ -137,6 +173,31 @@ export function WorkGrid() {
       return matchTech && matchQuery;
     });
   }, [filter, bySource, query]);
+
+  // Filtros ↔ URL (?tech=&source=&q=): link compartilhável e deep-link vindo
+  // de outras páginas (ex.: stack dos serviços). Lido só após o mount p/ não
+  // divergir do HTML exportado; escrito com replaceState (sem poluir o histórico).
+  const urlReady = useRef(false);
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const tech = params.get("tech");
+    const src = params.get("source");
+    const q = params.get("q");
+    if (tech) setFilter(techKey(tech));
+    if (src === "curated" || src === "github") setSource(src);
+    if (q) setQuery(q);
+    urlReady.current = true;
+  }, []);
+  useEffect(() => {
+    if (!urlReady.current) return;
+    const url = new URL(window.location.href);
+    const set = (key: string, value: string | null) =>
+      value ? url.searchParams.set(key, value) : url.searchParams.delete(key);
+    set("tech", filter === ALL ? null : filter);
+    set("source", source === "all" ? null : source);
+    set("q", query.trim() || null);
+    if (url.href !== window.location.href) window.history.replaceState(window.history.state, "", url);
+  }, [filter, source, query]);
 
   // Volta para o início da paginação quando qualquer filtro muda.
   useEffect(() => setVisible(PAGE), [filter, source, query]);
@@ -192,7 +253,7 @@ export function WorkGrid() {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.6 }}
                   onClick={() => setQuery("")}
-                  aria-label="Limpar busca"
+                  aria-label={t.a11y.clearSearch}
                   className="absolute right-3 flex h-6 w-6 items-center justify-center rounded-full text-muted transition-colors hover:bg-foreground/10 hover:text-foreground"
                 >
                   <X className="h-3.5 w-3.5" />
@@ -204,7 +265,7 @@ export function WorkGrid() {
           {/* Segmented control de origem (Sliding Pill) */}
           <div
             role="group"
-            aria-label="Origem"
+            aria-label={t.a11y.source}
             className="inline-flex shrink-0 items-center self-start rounded-full border border-foreground/15 p-1 text-sm font-medium md:self-auto"
           >
             {SOURCES.map((s) => {
@@ -260,7 +321,7 @@ export function WorkGrid() {
                   />
                 )}
                 <span className="relative z-10">{f.label}</span>
-                <span className={`relative z-10 text-xs ${active ? "text-background/60" : "text-muted/60"}`}>
+                <span className={`relative z-10 text-xs ${active ? "text-background/80" : "text-muted"}`}>
                   {f.count}
                 </span>
               </button>
@@ -295,7 +356,7 @@ export function WorkGrid() {
                   whileFocus="hover"
                   whileTap={{ scale: 0.96 }}
                 >
-                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl border border-foreground/10 bg-surface-2">
+                  <div className="relative aspect-[3/2] w-full overflow-hidden rounded-3xl border border-foreground/10 bg-surface-2">
                     <WorkCardMedia
                       image={c.image}
                       hoverSrc={c.hoverSrc}
@@ -353,7 +414,7 @@ export function WorkGrid() {
                       <Heading as="h2" size="display-sm" className="text-xl">
                         {c.nome}
                       </Heading>
-                      <span className="shrink-0 font-mono text-xs text-muted/50">
+                      <span className="shrink-0 font-mono text-xs text-muted">
                         {String(i + 1).padStart(2, "0")}
                       </span>
                     </div>

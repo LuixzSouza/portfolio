@@ -8,6 +8,8 @@ interface RevealProps {
   /** Atraso em segundos para encadear elementos. */
   delay?: number;
   className?: string;
+  /** Tag do wrapper — use "li" quando o Reveal é filho direto de <ul>/<ol>. */
+  as?: "div" | "li";
 }
 
 /**
@@ -15,8 +17,8 @@ interface RevealProps {
  * Saída de HTML determinística → seguro para hidratação. Respeita reduced-motion
  * via variantes `motion-safe:` (em reduced-motion o conteúdo já nasce visível).
  */
-export function Reveal({ children, delay = 0, className }: RevealProps) {
-  const ref = useRef<HTMLDivElement>(null);
+export function Reveal({ children, delay = 0, className, as: Tag = "div" }: RevealProps) {
+  const ref = useRef<HTMLDivElement & HTMLLIElement>(null);
   const [shown, setShown] = useState(false);
 
   useEffect(() => {
@@ -42,7 +44,7 @@ export function Reveal({ children, delay = 0, className }: RevealProps) {
   }, []);
 
   return (
-    <div
+    <Tag
       ref={ref}
       className={twMerge(
         "motion-safe:transition-all motion-safe:duration-700 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)]",
@@ -52,6 +54,6 @@ export function Reveal({ children, delay = 0, className }: RevealProps) {
       style={shown && delay ? { transitionDelay: `${delay}s` } : undefined}
     >
       {children}
-    </div>
+    </Tag>
   );
 }

@@ -17,6 +17,14 @@
   # precisa vir ANTES do teste -d, senão a pasta pt/ sem index dá 403)
   RewriteRule ^(pt|en|es|fr|de|it|zh|ja|ru|ar|hi|ko|id)/?$ $1.html [L]
 
+  # Protege o backend PHP — ANTES do teste -f abaixo, que encerra o
+  # processamento de arquivos existentes e pularia este bloqueio.
+  # Bloqueia includes/dados sensíveis, mas mantém acessíveis os handlers
+  # (php/api/*.php e php/sendEmail.php).
+  RewriteRule ^php/api/(db|lib|setup-admin)\.php$ - [F]
+  RewriteRule ^php/config\.php$ - [F]
+  RewriteRule ^php/(sql|PHPMailer)/ - [F]
+
   # Não processa arquivos que existem (JS, CSS, imagens, etc.)
   RewriteCond %{REQUEST_FILENAME} -f
   RewriteRule ^ - [L]
@@ -33,27 +41,19 @@
   # Arquivos especiais (manifest, robots, sitemap)
   RewriteRule ^(manifest\.webmanifest|robots\.txt|sitemap\.xml)$ $1 [L]
 
-  # Protege o backend PHP: bloqueia includes/dados sensíveis,
-  # mas mantém acessíveis os handlers (php/api/*.php e php/sendEmail.php)
-  RewriteRule ^php/api/(db|lib|setup-admin)\.php$ - [F]
-  RewriteRule ^php/config\.php$ - [F]
-  RewriteRule ^php/(sql|PHPMailer)/ - [F]
 
   # Rota raiz -> index.html
   RewriteRule ^$ index.html [L]
 
-  # Páginas estáticas: about, work, contact, etc.
-  RewriteRule ^(about|work|contact|dashboard|styleguide)/?$ $1.html [L]
-
-  # Rotas dinâmicas certificados: /certificates/slug -> /certificates/[slug].html
-  RewriteRule ^certificates/([^/]+)/?$ certificates/$1.html [L]
-
-  # Rotas dinâmicas serviços: /services/slug -> /services/[slug].html
-  RewriteRule ^services/([^/]+)/?$ services/$1.html [L]
-
-  # Projeto com query string: /project?id=slug -> /project.html
-  RewriteCond %{QUERY_STRING} id=([^&]+)
-  RewriteRule ^project/?$ project.html [L]
+  # URLs sem idioma (site antigo, links indexados/compartilhados): as páginas
+  # agora vivem em /<idioma>/..., então redireciona 301 p/ o idioma padrão (pt).
+  # A query string (?id=) é preservada. Arquivos reais (PDFs, imagens) já
+  # saíram acima pelo teste -f.
+  # Navegador pedindo outro idioma suportado → esse idioma (302: depende do
+  # visitante, como a escolha da raiz "/"); senão, 301 p/ pt (inclui o Google).
+  RewriteCond %{HTTP:Accept-Language} ^(en|es|fr|de|it|zh|ja|ru|ar|hi|ko|id)\b
+  RewriteRule ^(about|work|contact|services|project|certificates|styleguide)(/[^.]*)?$ /%1/$1$2 [R=302,L]
+  RewriteRule ^(about|work|contact|services|project|certificates|styleguide)(/[^.]*)?$ /pt/$1$2 [R=301,L]
 
   # Admin (se for página estática)
   RewriteRule ^admin/?$ admin.html [L]
@@ -65,8 +65,9 @@
   DirectoryIndex index.html
 
 
-  # Se nada encontrado, vai para 404.html
-  RewriteRule ^ 404.html [L]
+  # Se nada encontrado: status 404 de verdade (o ErrorDocument abaixo serve o
+  # 404.html). Reescrever direto p/ 404.html devolvia 200 → "soft 404" no Google.
+  RewriteRule ^ - [R=404,L]
 </IfModule>
 
 # ---- Página 404 personalizada --------------------------------------

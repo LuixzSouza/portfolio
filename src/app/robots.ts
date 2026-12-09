@@ -8,7 +8,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/styleguide"],
+      // /styleguide e /admin já têm noindex; aqui só poupa crawl budget.
+      disallow: ["/admin", "/php/", "/*/styleguide"],
     },
     sitemap: `${SITE.url}/sitemap.xml`,
     host: SITE.url,
