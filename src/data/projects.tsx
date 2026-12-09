@@ -324,6 +324,99 @@ const rawProjects = [
         tags: ["gestão", "academia", "prisma", "mysql", "next.js", "ci/cd"]
     },
     {
+        id: "espaco-chic",
+        nome: "Espaço Chic — Loja e Sistema da Loja",
+        imagem: "/mockup/espaco-chic.webp",
+        galeria: [
+            { src: "/mockup/espaco-chic-home-categorias.webp", legenda: { pt: "Página inicial: categorias em círculos e faixa da loja", en: "Home page: circular categories and store ribbon" } },
+            { src: "/mockup/espaco-chic-pecas-unicas.webp", legenda: { pt: "Vitrine de peças únicas", en: "One-of-a-kind pieces showcase" } },
+            { src: "/mockup/espaco-chic-home-frase.webp", legenda: { pt: "Frase que acende palavra por palavra ao rolar", en: "Statement that lights up word by word on scroll" } },
+            { src: "/mockup/espaco-chic-catalogo.webp", legenda: { pt: "Catálogo com filtros por tamanho, cor e preço", en: "Catalog with size, color and price filters" } },
+            { src: "/mockup/espaco-chic-produto.webp", legenda: { pt: "Página da peça: cores, tamanhos, Pix e parcelas", en: "Product page: colors, sizes, Pix and installments" } },
+            { src: "/mockup/espaco-chic-sacola.webp", legenda: { pt: "Sacola lateral com desconto no Pix", en: "Side cart with Pix discount" } },
+            { src: "/mockup/espaco-chic-busca.webp", legenda: { pt: "Busca instantânea com fotos", en: "Instant search with photos" } },
+            { src: "/mockup/espaco-chic-celular.webp", legenda: { pt: "Loja no celular, com barra de navegação inferior", en: "Store on mobile, with bottom navigation bar" } },
+            { src: "/mockup/espaco-chic-painel-inicio.webp", legenda: { pt: "Painel: o dia da loja num relance", en: "Admin: the store's day at a glance" } },
+            { src: "/mockup/espaco-chic-painel-caixa.webp", legenda: { pt: "Caixa (PDV) com leitor de código de barras e atalhos de teclado", en: "Point of sale with barcode scanner and keyboard shortcuts" } },
+            { src: "/mockup/espaco-chic-painel-pecas.webp", legenda: { pt: "Peças: estoque, anúncios e etiquetas", en: "Products: stock, listings and labels" } },
+            { src: "/mockup/espaco-chic-painel-pedido.webp", legenda: { pt: "Pedido com linha do tempo e aviso no WhatsApp", en: "Order with timeline and WhatsApp notice" } },
+            { src: "/mockup/espaco-chic-painel-crediario.webp", legenda: { pt: "Crediário: parcelas, atrasos e recebimento", en: "Store credit: installments, overdue and payments" } },
+            { src: "/mockup/espaco-chic-painel-financeiro.webp", legenda: { pt: "Financeiro: contas, fluxo de caixa e resultado", en: "Finance: bills, cash flow and results" } },
+            { src: "/mockup/espaco-chic-painel-relatorios.webp", legenda: { pt: "Relatórios de vendas por dia, pagamento e canal", en: "Sales reports by day, payment and channel" } },
+            { src: "/mockup/espaco-chic-painel-saude-estoque.webp", legenda: { pt: "Saúde do estoque: o que está parado e sugestões de liquidação", en: "Stock health: slow movers and clearance suggestions" } },
+            { src: "/mockup/espaco-chic-painel-celular.webp", legenda: { pt: "Painel no celular, instalável como aplicativo", en: "Admin on mobile, installable as an app" } }
+        ],
+        categoria: "real-projects",
+        status: "archived",
+        complexidade: "expert",
+        destaque: true,
+        tecnologias: ["Next.js", "React", "TypeScript", "MySQL", "Tailwind CSS", "Radix UI", "Zod", "Zustand", "PWA", "Web Push", "Web Serial (ESC/POS)", "Playwright", "Vitest", "Sentry"],
+        tecnologiasPrincipais: ["Next.js", "TypeScript", "MySQL"],
+        duracao: "5 semanas",
+        tamanhoEquipe: 1,
+        links: {},
+        descricao: {
+            pt: "Loja virtual de moda e sistema completo da loja física: catálogo, checkout, caixa com leitor de código de barras e impressora, estoque único para todos os canais, crediário, financeiro e relatórios.",
+            en: "Fashion online store plus a complete system for the physical shop: catalog, checkout, point of sale with barcode scanner and printer, a single stock for every channel, store credit, finance and reports."
+        },
+        data: { pt: "2026", en: "2026" },
+        resumo: {
+            pt: "Uma loja de peças únicas no interior de Minas ganhou vitrine online e um sistema próprio para o balcão — tudo no mesmo estoque.",
+            en: "A one-of-a-kind fashion store in rural Minas Gerais got an online storefront and its own counter system — all on the same stock."
+        },
+        conteudo: {
+            pt: [
+                "A Espaço Chic é uma loja de moda em Inconfidentes (MG) com mais de 22 anos, onde muitas peças são únicas: quando saem, não voltam. A loja vendia no balcão com um sistema antigo (Dbsoft), anotava o crediário à mão e não tinha loja online. O pedido era uma vitrine à altura das peças e um sistema que a equipe usasse de verdade.",
+                "Na loja, construí uma experiência editorial: página inicial com hero animado, categorias em círculos, frase que acende ao rolar, troca de página com View Transitions, busca instantânea, filtros por tamanho, cor e preço, sacola lateral com desconto no Pix e checkout com retirada ou envio. Tudo responsivo, com barra de navegação inferior no celular.",
+                "No painel, o dia a dia da loja: caixa (PDV) com leitor USB de código de barras, atalhos de teclado e cupom impresso direto na impressora térmica pelo navegador (Web Serial + ESC/POS); cadastro de peças em 4 passos ou em sequência rápida; estoque único para loja física, site e marketplaces; pedidos, entregas e condicionais; crediário com juros por atraso; financeiro, relatórios e saúde do estoque.",
+                "Também migrei os dados do sistema antigo (banco Firebird restaurado em Docker): produtos, clientes e histórico de vendas. O projeto tem 900+ testes unitários e 360 testes end-to-end com Playwright, e ficou no ar com domínio próprio até a loja encerrar as atividades."
+            ],
+            en: [
+                "Espaço Chic is a 22-year-old fashion store in Inconfidentes (Brazil) where many pieces are one of a kind: once sold, they don't come back. The store sold at the counter with a legacy system (Dbsoft), tracked store credit by hand and had no online store. The brief was a storefront worthy of the pieces and a system the team would actually use.",
+                "On the store side, I built an editorial experience: animated hero, circular categories, a statement that lights up on scroll, page changes with View Transitions, instant search, size/color/price filters, a side cart with Pix discount and checkout with pickup or shipping. Fully responsive, with a bottom navigation bar on mobile.",
+                "In the admin, the store's daily routine: point of sale with a USB barcode scanner, keyboard shortcuts and receipts printed straight to the thermal printer from the browser (Web Serial + ESC/POS); product registration in 4 steps or a quick sequence; a single stock for the shop, the website and marketplaces; orders, deliveries and try-at-home; store credit with late fees; finance, reports and stock health.",
+                "I also migrated the legacy data (a Firebird database restored in Docker): products, customers and sales history. The project has 900+ unit tests and 360 end-to-end Playwright tests, and it was live on its own domain until the store closed."
+            ]
+        },
+        objetivos: {
+            pt: [
+                "Levar as peças únicas da loja para a internet com uma vitrine elegante",
+                "Substituir o sistema antigo do balcão por um caixa rápido e simples",
+                "Manter um estoque só para loja física, site e marketplaces"
+            ],
+            en: [
+                "Bring the store's one-of-a-kind pieces online with an elegant storefront",
+                "Replace the legacy counter system with a fast, simple point of sale",
+                "Keep a single stock for the shop, the website and marketplaces"
+            ]
+        },
+        desafios: {
+            pt: [
+                "Imprimir cupom e ler código de barras direto do navegador, sem instalar nada",
+                "Migrar anos de dados de um banco Firebird legado",
+                "Evitar vender a mesma peça única duas vezes (reserva com prazo no checkout)"
+            ],
+            en: [
+                "Print receipts and read barcodes straight from the browser, with nothing to install",
+                "Migrate years of data from a legacy Firebird database",
+                "Never sell the same one-of-a-kind piece twice (time-boxed reservation at checkout)"
+            ]
+        },
+        aprendizados: {
+            pt: [
+                "Desenhar o caixa a partir da rotina real do balcão (uma mão, fila, leitor) vale mais que qualquer modelo pronto.",
+                "Testes end-to-end cobrindo o dia inteiro da loja dão segurança para publicar toda semana.",
+                "Movimento sutil e tipografia fazem uma loja pequena parecer uma marca grande."
+            ],
+            en: [
+                "Designing the POS around the real counter routine (one hand, a queue, a scanner) beats any template.",
+                "End-to-end tests covering a full store day make weekly releases safe.",
+                "Subtle motion and typography make a small store feel like a big brand."
+            ]
+        },
+        tags: ["e-commerce", "pdv", "moda", "estoque", "next.js", "mysql", "pwa"]
+    },
+    {
         id: "turn-io",
         nome: "Turn.io — Webflow → Next.js",
         imagem: "/mockup/turn-io.webp",
