@@ -57,7 +57,8 @@ export function ProjectDetail() {
   const [heroHover, setHeroHover] = useState(false);
   const { x: cx, y: cy, follow: heroFollow } = useCursorFollow();
 
-  const index = id ? items.findIndex((p) => slugify(p.nome) === id) : -1;
+  // aceita o slug do nome (links do site) e o id curto (ex.: ?id=espaco-chic)
+  const index = id ? items.findIndex((p) => slugify(p.nome) === id || String(p.id) === id) : -1;
   const project = index >= 0 ? items[index] : undefined;
 
   // Voltar inteligente: se há histórico interno, volta (preserva scroll/filtro
@@ -111,6 +112,8 @@ export function ProjectDetail() {
 
   if (!project) {
     return (
+      // o ref fica no "não encontrado" também: o useScroll acima exige o alvo montado (em dev, sem ele, a página quebrava)
+      <div ref={containerRef}>
       <Section className="flex min-h-[70vh] items-center pt-28 md:pt-36">
         <Container>
           <div className="flex flex-col items-center gap-6 text-center">
@@ -124,6 +127,7 @@ export function ProjectDetail() {
           </div>
         </Container>
       </Section>
+      </div>
     );
   }
 
