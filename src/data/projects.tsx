@@ -261,8 +261,10 @@ const rawProjects = [
     {
         id: "thai-cross",
         nome: "Thai Cross — Gestão de Academia",
-        imagem: "/mockup/thai-cross.webp",
+        imagem: "/mockup/thai-cross-login.webp",
         galeria: [
+            { src: "/mockup/thai-cross-login.webp", legenda: { pt: "Tela de entrada com a identidade das duas academias", en: "Sign-in screen with both gyms' branding" } },
+            { src: "/mockup/thai-cross.webp", legenda: { pt: "Painel do dia: caixa, atrasos e presença", en: "Daily dashboard: cash, overdue and attendance" } },
             { src: "/mockup/thai-cross-chamada.webp", legenda: { pt: "Chamada do dia, feita no celular", en: "Daily attendance, taken on a phone" } },
             { src: "/mockup/thai-cross-mensalidades.webp", legenda: { pt: "Mensalidades e cobrança", en: "Monthly fees and billing" } },
             { src: "/mockup/thai-cross-alunos-lista.webp", legenda: { pt: "Alunos com busca e matrículas", en: "Students with search and enrollments" } }

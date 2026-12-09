@@ -120,7 +120,7 @@ export function AboutHero() {
                 <Parallax distance={48} className="absolute inset-x-0 -inset-y-[12%]">
                   <div className="relative h-full w-full">
                     <Image
-                      src="/image/fotosobre.webp"
+                      src="/image/foto-perfil-2026-12.webp"
                       alt="Luiz Antônio de Souza"
                       fill
                       priority
