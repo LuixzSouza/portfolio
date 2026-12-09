@@ -339,7 +339,7 @@ export const services: ServiceDetailData[] = [
       { label: { pt: "Integrações", en: "Integrations" }, items: ["Mercado Pago", "Melhor Envio", "Correios API"] },
       { label: { pt: "Qualidade", en: "Quality" }, items: ["Playwright", "SEO"] },
     ],
-    projects: ["silver-ocean", "berilo-cafe"],
+    projects: ["silver-ocean", "espaco-chic", "berilo-cafe"],
     faq: [
       {
         q: { pt: "Por que não usar uma plataforma pronta?", en: "Why not use an off-the-shelf platform?" },

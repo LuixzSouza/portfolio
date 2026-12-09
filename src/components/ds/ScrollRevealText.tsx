@@ -52,7 +52,8 @@ export function ScrollRevealText({ paragraphs, className }: ScrollRevealTextProp
 
   if (reduced) {
     return (
-      <div className={twMerge("flex flex-col gap-8", className)}>
+      // ref aqui também: o useScroll acima exige o alvo montado (sem ele a página quebrava com "reduzir movimento")
+      <div ref={ref} className={twMerge("flex flex-col gap-8", className)}>
         {paragraphs.map((p, i) => (
           <p key={i} className={P_CLASS}>
             {p}

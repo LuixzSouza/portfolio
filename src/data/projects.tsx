@@ -861,7 +861,7 @@ const rawProjects = [
     {
         id: "formula-idiomas",
         nome: "Formula Idiomas",
-        imagem: "/mockup/m-banconeon.webp",
+        imagem: "/mockup/formula-idiomas-home.webp",
         categoria: "real-projects",
         status: "active",
         complexidade: "intermediate",
@@ -1114,12 +1114,12 @@ const rawProjects = [
             ]
         },
         tags: ["institucional", "educação", "conversão", "php", "javascript"],
-        ogImage: "/mockup/m-banconeon.webp"
+        ogImage: "/mockup/formula-idiomas-home.webp"
     },
     {
         id: "casa-pronta",
         nome: "Casa Pronta",
-        imagem: "/mockup/m-barberweb.webp",
+        imagem: "/mockup/casa-pronta-home.webp",
         categoria: "real-projects",
         status: "active",
         complexidade: "advanced",
@@ -1233,7 +1233,7 @@ const rawProjects = [
             ]
         },
         galeria: [
-            { src: "/mockup/m-barberweb.webp", legenda: { pt: "Página inicial", en: "Home page" } },
+            { src: "/mockup/casa-pronta-home.webp", legenda: { pt: "Página inicial", en: "Home page" } },
             { src: "/mockup/m-blizzard.webp", legenda: { pt: "Seção de serviços", en: "Services section" } },,
             { src: "/mockup/casa-pronta-home.webp", legenda: { pt: "Página inicial", en: "Home page" } },
             { src: "/mockup/casa-pronta-home-1.webp", legenda: { pt: "Página inicial — seção 1", en: "Home page — section 1" } },
